@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>foorBOSS Basket – μπάσκετ με την παρέα</title>
 <style>
-:root{--g:#1f6b2a;--g2:#3f9d3a;--lime:#c8f25a;--ink:#0d1b16;--card:#f4f8ec;--mut:#6b7a73;--red:#e5484d;--line:#d5e2c6}
+:root{--g:#5a3920;--g2:#a8692f;--lime:#ecc07a;--ink:#2a1a0e;--card:#f7eddb;--mut:#8a735c;--red:#c4452d;--line:#e6d4b4}
 *{box-sizing:border-box;margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--g);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
 #app{width:100%;max-width:430px;min-height:100vh;background:var(--card);position:relative;padding-bottom:90px}
-header{background:var(--g);color:#fff;padding:22px 20px 26px;background-image:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.05) 38px 76px)}
+header{background:var(--g);color:#fff;padding:22px 20px 26px;background-image:linear-gradient(180deg,rgba(255,235,200,.07),rgba(0,0,0,.10)),repeating-linear-gradient(90deg,rgba(255,225,170,.045) 0 22px,rgba(0,0,0,.03) 22px 44px)}
 header .logo{font-weight:900;letter-spacing:.5px;font-size:15px;color:var(--lime)}
 header h1{font-size:27px;line-height:1.1;margin-top:10px;font-weight:900}
 header p{opacity:.8;margin-top:6px;font-size:14px}
@@ -38,7 +38,7 @@ h2{font-size:15px;margin:20px 0 10px;text-transform:uppercase;letter-spacing:.5p
 .pl.empty .av{background:transparent;border:2px dashed var(--line);color:var(--mut)}
 .pl .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.pl.empty .n{color:var(--mut);font-weight:500}
 .tag{white-space:nowrap;font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px}
-.t-paid{background:#d7f5c6;color:#1c5a0c}.t-pend{background:#ffe2e2;color:#9b1c1f}.t-q{background:#e8ecdc;color:#555}
+.t-paid{background:#efd7a6;color:#5a3511}.t-pend{background:#f6d6c8;color:#8a2c14}.t-q{background:#ece0c8;color:#6a5440}
 .mini{border:0;background:#eee;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;margin-left:0;white-space:nowrap}
 .mini.go{background:var(--g);color:#fff}
 .sticky{position:fixed;bottom:0;width:100%;max-width:430px;background:var(--card);padding:12px 20px 18px;border-top:2px solid var(--line)}
@@ -52,15 +52,15 @@ a.back{color:var(--lime);font-size:13px;font-weight:700;text-decoration:none;cur
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1;min-width:120px;text-align:left;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 .seg button small{display:block;font-weight:500;color:var(--mut);margin-top:3px;font-size:12px}
-.seg button.on{border-color:var(--g2);background:#e9f6df}
+.seg button.on{border-color:var(--g2);background:#f4e2bd}
 .sw{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;cursor:pointer;font-weight:700;font-size:14px}
 .sw i{flex:none;width:44px;height:26px;border-radius:14px;background:#ccc;position:relative;transition:.2s}
 .sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on i{background:var(--g2)}.sw.on i:after{left:21px}
 .sw small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tg{font-size:12px;font-weight:800;padding:5px 10px;border-radius:14px;background:#e8ecdc;color:#2c4a1f}
-.tg.f{background:#ffd9ec;color:#8a1b55}.tg.l{background:#ffe9b8;color:#6b4800}
+.tg{font-size:12px;font-weight:800;padding:5px 10px;border-radius:14px;background:#ecdcc0;color:#5a3a1c}
+.tg.f{background:#ffd9ec;color:#8a1b55}.tg.l{background:#f1cf93;color:#5a3511}
 .om{margin-bottom:12px}.om.dis{opacity:.55}
 .om h3{font-size:16px}.om .why{font-size:13px;color:var(--red);font-weight:700;margin-top:8px}
 .om .btn{margin-top:12px;padding:12px;font-size:15px}
@@ -69,19 +69,19 @@ a.back{color:var(--lime);font-size:13px;font-weight:700;text-decoration:none;cur
 .steps{display:flex;gap:6px;margin:12px 0 4px}.steps i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.steps i.on{background:var(--lime)}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .opt{text-align:left;padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;cursor:pointer;color:var(--ink)}
-.opt small{display:block;margin-top:4px;color:var(--mut);font-size:13px;font-weight:500}.opt.on{border-color:var(--g2);background:#e9f6df}
+.opt small{display:block;margin-top:4px;color:var(--mut);font-size:13px;font-weight:500}.opt.on{border-color:var(--g2);background:#f4e2bd}
 .sub{color:var(--mut);margin-bottom:10px;font-size:14px}
 .map{width:100%;border-radius:14px;border:2px solid var(--line);display:block}
 .pvb{background:#fff7d6;color:#6b4800;font-size:12px;font-weight:800;padding:8px 20px;display:flex;justify-content:space-between}.pvb a{cursor:pointer;text-decoration:underline}
 .avs{display:flex;margin:10px 0 4px}.avs .av{width:32px;height:32px;margin-right:-8px;border:2px solid #fff;font-size:13px}
-.ok{background:#e9f6df;border:2px solid var(--g2);border-radius:14px;padding:14px;margin-bottom:14px;font-weight:700}
-.intro{min-height:100vh;background:var(--g);color:#fff;padding:28px 24px 150px;background-image:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.05) 38px 76px)}
+.ok{background:#f4e2bd;border:2px solid var(--g2);border-radius:14px;padding:14px;margin-bottom:14px;font-weight:700}
+.intro{min-height:100vh;background:var(--g);color:#fff;padding:28px 24px 150px;background-image:linear-gradient(180deg,rgba(255,235,200,.07),rgba(0,0,0,.10)),repeating-linear-gradient(90deg,rgba(255,225,170,.045) 0 22px,rgba(0,0,0,.03) 22px 44px)}
 .intro .big{font-size:64px;margin:26px 0 8px}.intro h1{font-size:32px;line-height:1.1;font-weight:900}
 .intro p{font-size:17px;line-height:1.5;margin-top:14px;opacity:.92}.intro p b{color:var(--lime)}
 .stg{display:flex;gap:12px;margin-top:18px}.stg .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;display:grid;place-items:center}
 .stg b{display:block;font-size:17px}.stg span{display:block;opacity:.88;font-size:15px;line-height:1.4;margin-top:2px}
 .intro .dots{display:flex;gap:6px;margin-bottom:4px}.intro .dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.intro .dots i.on{background:var(--lime)}
-.intro .sticky{background:transparent;border:0;padding-top:0}.intro .skip{display:block;text-align:center;color:#fff;opacity:.75;margin-top:12px;font-weight:700;cursor:pointer;font-size:14px}
+.intro .sticky{background:transparent;border:0;padding-top:0}.sticky .skip{display:block;text-align:center;color:#fff;opacity:.75;margin-top:12px;font-weight:700;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
@@ -208,9 +208,9 @@ function mapScreen(){
  <main>
  ${sportBar()}
  <div class="sw ${onlyOpen?"on":""}" id="oo" style="margin:0 0 12px"><i></i><span>Μόνο ανοιχτά σήμερα</span></div>
- <svg viewBox="0 0 360 220" class="map"><rect width="360" height="220" fill="#dff0f7"/><polygon points="${poly}" fill="#e9efd9" stroke="#9bb27a" stroke-width="1.5"/>
+ <svg viewBox="0 0 360 220" class="map"><rect width="360" height="220" fill="#f1e4cb"/><polygon points="${poly}" fill="#e2c28f" stroke="#a8692f" stroke-width="1.5"/>
  ${CITIES.map(([n,lo,la])=>{const[x,y]=px(lo,la);return `<text x="${x}" y="${y+14}" font-size="8" fill="#6b7a73" text-anchor="middle">${n}</text>`}).join("")}
- ${SV.map(v=>{const[x,y]=px(v.lon,v.lat);const op=!!todayHours(v);if(onlyOpen&&!op)return"";return `<g data-p="${v.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${v.id===mapSel?9:6.5}" fill="${op?"#1f6b2a":"#999"}" stroke="#fff" stroke-width="2"/></g>`}).join("")}
+ ${SV.map(v=>{const[x,y]=px(v.lon,v.lat);const op=!!todayHours(v);if(onlyOpen&&!op)return"";return `<g data-p="${v.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${v.id===mapSel?9:6.5}" fill="${op?"#6b3d1c":"#999"}" stroke="#fff" stroke-width="2"/></g>`}).join("")}
  </svg><p class="hint" style="margin-top:8px">Σχηματικός χάρτης και <b>δείγμα</b> γηπέδων. Τα πραγματικά θα έρθουν από το Google Maps.</p>
  ${sel?`<div class="card om" style="margin-top:12px"><h3>${sel.name}</h3><div class="meta"><span>${sel.area}</span><span>${fmt(sel.price)}/ώρα</span></div>
   <p class="meta" style="margin-top:8px">${todayHours(sel)?`Σήμερα ${todayHours(sel)[0]} – ${todayHours(sel)[1]}`:"Κλειστό σήμερα"}</p>
