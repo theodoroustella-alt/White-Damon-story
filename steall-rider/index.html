@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Steall Rider — Pilot app (Λευκωσία)</title>
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--ink:#16161A;--muted:#6E6B66;--line:#E6E2DA;--accent:#FF5A1F;--soft:#FFE9DF;--ok:#1F9D63;--warn:#D6452B;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#2a2826;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.phone{width:100%;max-width:420px;height:100%;max-height:880px;background:var(--bg);position:relative;overflow:hidden}
+@media(min-width:500px){.phone{border-radius:36px;height:860px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.top{padding:16px 20px 8px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.5px}.logo b{color:var(--accent)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer}
+.scroll{flex:1;overflow:auto;padding:0 20px 16px}
+h1{font-size:25px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:4px 0 12px}
+h2{font-size:14px;font-weight:700;margin:18px 0 8px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;border:1px solid var(--line)}
+.banner{background:#FFF4D6;border:1px solid #F0DC9A;color:#6B5200;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.4;margin:6px 0 4px}
+.addr{display:flex;gap:12px}
+.dots{display:flex;flex-direction:column;align-items:center;padding:6px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink)}.dot.sq{border-radius:2px;background:var(--accent)}
+.vline{flex:1;width:2px;background:var(--line);margin:4px 0}
+.fields{flex:1;display:flex;flex-direction:column;gap:8px}
+.field{background:var(--bg);border-radius:12px;padding:9px 12px}
+.field small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.field input{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;width:100%;outline:none;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toggle{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;border:0;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--accent)}.toggle.on::after{left:23px}
+.lbl{font-weight:700;font-size:15px}.sub{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700;cursor:pointer}
+.stepper span{font-weight:800;font-size:17px;min-width:50px;text-align:center}
+.seg{display:flex;background:#ECE8E0;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 4px;border-radius:9px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button.sel{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bottom{padding:12px 20px 12px;background:linear-gradient(transparent,var(--bg) 30%)}
+.cta{width:100%;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:16px;padding:16px;border-radius:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.cta.dark{background:var(--ink)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);justify-content:center;margin-top:8px}
+.cta:disabled{opacity:.4;cursor:default}
+.map{height:200px;border-radius:var(--r);overflow:hidden;background:#E9E5DC}
+.map svg{width:100%;height:100%;display:block}
+.line{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.line:last-child{border:0}
+.line.total{font-weight:800;font-size:18px;padding-top:11px}
+.note{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.5}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;padding:6px 10px;border-radius:99px}
+.badge.ok{background:#DDF3E8;color:var(--ok)}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.pulse{width:120px;height:120px;border-radius:50%;background:var(--soft);display:grid;place-items:center;position:relative;margin-bottom:26px}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:p 1.8s infinite}
+.pulse::after{animation-delay:.9s}
+@keyframes p{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.pulse span{font-size:46px}
+.rider{display:flex;gap:12px;align-items:center}
+.pic{width:52px;height:52px;border-radius:50%;background:#2F2C29;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.plate{font-family:ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:6px;font-weight:700;font-size:13px}
+.pin{font-family:ui-monospace,monospace;font-size:30px;font-weight:800;letter-spacing:8px;text-align:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px;margin-top:10px}
+.st{display:flex;gap:12px;align-items:flex-start;padding:7px 0;color:var(--muted);font-weight:600;font-size:14px}
+.st i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--card)}
+.st.done{color:var(--ink)}.st.done i{background:var(--ink);border-color:var(--ink);color:#fff}
+.st.now{color:var(--ink);font-weight:800}.st.now i{border-color:var(--accent);background:var(--accent);color:#fff}
+.timer{font-size:52px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}.timer.over{color:var(--warn)}
+.demo{position:absolute;top:14px;right:64px;font-size:11px;font-weight:700;background:#16161A;color:#fff;border:0;border-radius:99px;padding:6px 10px;cursor:pointer;opacity:.85;z-index:5}
+.safety{display:flex;gap:8px;margin-top:12px}
+.safety button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 4px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.safety button.sos{background:#FBE3DE;border-color:#F0B8AD;color:var(--warn)}
+.stars{display:flex;gap:6px;justify-content:center;font-size:34px;cursor:pointer;color:var(--line)}.stars .on{color:var(--accent)}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--card);padding:8px 0 12px}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:18px;opacity:.45;cursor:pointer;font-family:inherit}
+.nav button.on{opacity:1}.nav b{font-size:10px;margin-top:2px}
+.toast{position:absolute;left:20px;right:20px;bottom:100px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px}.kpi small{color:var(--muted);font-weight:600;font-size:11.5px}
+.sl{margin:10px 0}.sl .row{font-size:13px;font-weight:600;margin-bottom:2px}
+.sl input{width:100%;accent-color:var(--accent)}
+.small-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:12px;cursor:pointer;margin:8px 8px 0 0}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- HOME / BOOK -->
+<section class="screen on" id="s-home">
+  <div class="top"><div class="logo">steall <b>rider</b></div><div class="avatar">ΣΤ</div></div>
+  <div class="scroll">
+    <div class="banner">🧪 Πιλοτικό · Λευκωσία. Η υπηρεσία υπόκειται σε επιβεβαίωση αδειοδότησης και ασφάλισης επιβατών.</div>
+    <h1>Πού πάμε σήμερα;</h1>
+
+    <div class="seg" id="svcSeg">
+      <button data-v="quick" class="sel">⚡ Quick</button>
+      <button data-v="return">↩ Return</button>
+      <button data-v="errand">📦 Errand</button>
+    </div>
+    <p class="sub" id="svcDesc" style="margin:8px 2px 0"></p>
+
+    <div class="card addr" style="margin-top:12px">
+      <div class="dots"><div class="dot"></div><div class="vline"></div><div class="dot sq"></div></div>
+      <div class="fields">
+        <div class="field"><small>Από</small><input id="from" value="Σπίτι" readonly></div>
+        <div class="field"><small>Προς</small><input id="to" list="placeList" placeholder="Διεύθυνση ή μέρος" autocomplete="off"></div>
+      </div>
+    </div>
+    <datalist id="placeList"></datalist>
+    <h2>Αποθηκευμένα μέρη</h2>
+    <div class="chips" id="chips"></div>
+
+    <h2>Όχημα</h2>
+    <div class="seg" id="vehSeg">
+      <button data-v="moto" class="sel">🛵 Μηχανή</button>
+      <button data-v="car">🚗 Mini car</button>
+    </div>
+
+    <div class="card" style="margin-top:14px;display:flex;flex-direction:column;gap:14px">
+      <div class="row" id="waitRow">
+        <div><div class="lbl">Χρόνος αναμονής</div><div class="sub">Ο οδηγός σε περιμένει και σε φέρνει πίσω</div></div>
+        <div class="stepper"><button id="wMinus">−</button><span id="waitV">10′</span><button id="wPlus">+</button></div>
+      </div>
+      <div id="noteRow" style="display:none">
+        <div class="lbl" style="margin-bottom:6px">Τι δουλειά θα κάνεις;</div>
+        <div class="field"><input id="note" placeholder="π.χ. παραλαβή δέματος από ACS"></div>
+      </div>
+      <div class="row">
+        <div><div class="lbl">Προτίμηση οδηγού γυναίκα</div><div class="sub">Όπου υπάρχει διαθεσιμότητα</div></div>
+        <button class="toggle" id="womenT"></button>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:8px">Πότε</div>
+        <div class="seg" id="whenSeg"><button data-v="now" class="sel">Τώρα</button><button data-v="later">Αργότερα</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><button class="cta" id="toQuote" disabled><span>Δες την τιμή</span><span id="fromPrice"></span></button></div>
+  <nav class="nav"><button class="on" onclick="go('home')">🏠<b>Κράτηση</b></button><button onclick="go('pilot')">📊<b>Pilot</b></button></nav>
+</section>
+
+<!-- QUOTE -->
+<section class="screen" id="s-quote">
+  <div class="top"><button class="back" onclick="go('home')">←</button><div class="logo">Η διαδρομή σου</div><div style="width:38px"></div></div>
+  <div class="scroll">
+    <div class="map" id="mapQ"></div>
+    <div style="margin:14px 0 8px;display:flex;gap:8px;flex-wrap:wrap" id="qBadges"></div>
+    <div class="card" id="breakdown"></div>
+    <p class="note" id="qNote"></p>
+    <h2>Ασφάλεια</h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:600">
+      <div>✅ Επαληθευμένος οδηγός με αδειοδότηση</div>
+      <div>🪖 Κράνος για τον επιβάτη</div>
+      <div>🔐 Κωδικός PIN επιβίβασης</div>
+      <div>📍 Κοινοποίηση διαδρομής σε φίλο</div>
+    </div>
+    <h2>Πληρωμή</h2>
+    <div class="card row"><div class="lbl">💳 Visa •••• 4417</div><div class="sub">Αλλαγή</div></div>
+  </div>
+  <div class="bottom"><button class="cta" id="bookBtn"><span>Κλείσε οδηγό</span><span id="ctaPrice"></span></button></div>
+</section>
+
+<!-- SEARCH -->
+<section class="screen" id="s-search">
+  <div class="center"><div class="pulse"><span>🛵</span></div><h1 style="margin-bottom:6px">Ψάχνουμε οδηγό…</h1><p class="sub">Κοντινοί οδηγοί στην περιοχή σου</p></div>
+  <div class="bottom"><button class="cta ghost" onclick="go('home')">Ακύρωση</button></div>
+</section>
+
+<!-- TRIP -->
+<section class="screen" id="s-trip">
+  <button class="demo" id="demoNext">Demo: επόμενο ▸</button>
+  <div class="top"><div class="logo">steall <b>rider</b></div><div class="avatar">ΣΤ</div></div>
+  <div class="scroll">
+    <div class="map" id="mapT"></div>
+    <div id="phaseBox" style="margin-top:14px"></div>
+    <div class="card rider" style="margin-top:12px">
+      <div class="pic" id="rPic">AN</div>
+      <div style="flex:1"><div class="lbl" id="rName">Andreas</div><div class="sub" id="rVeh"></div></div>
+      <span class="plate" id="rPlate">MHK 482</span>
+    </div>
+    <div class="safety">
+      <button onclick="toast('Η διαδρομή κοινοποιήθηκε (demo)')">📍 Κοινοποίηση</button>
+      <button onclick="toast('Κλήση οδηγού (εκτός MVP)')">📞 Κλήση</button>
+      <button class="sos" onclick="toast('SOS: ειδοποίηση υποστήριξης (demo)')">🆘 SOS</button>
+    </div>
+    <h2>Πρόοδος</h2>
+    <div class="card" id="steps"></div>
+  </div>
+  <div class="bottom" id="tripBottom"></div>
+</section>
+
+<!-- RECEIPT -->
+<section class="screen" id="s-done">
+  <div class="top"><div style="width:38px"></div><div class="logo">Έφτασες 🏠</div><div style="width:38px"></div></div>
+  <div class="scroll">
+    <h1>Καλώς ήρθες πίσω.</h1>
+    <div class="card" id="receipt"></div>
+    <h2 style="text-align:center">Πώς ήταν ο οδηγός;</h2>
+    <div class="stars" id="stars"></div>
+  </div>
+  <div class="bottom"><button class="cta dark" onclick="reset()"><span>Νέα διαδρομή</span><span>↺</span></button></div>
+</section>
+
+<!-- PILOT DASHBOARD -->
+<section class="screen" id="s-pilot">
+  <div class="top"><div class="logo">Pilot · Λευκωσία</div><div class="avatar">📊</div></div>
+  <div class="scroll">
+    <p class="sub">Στόχος: 10 οδηγοί, 30 ημέρες, 3 υπηρεσίες. Οι μετρήσεις προέρχονται από τις διαδρομές που έγιναν σε αυτό το demo (αποθηκεύονται στον browser).</p>
+    <h2>Μετρήσεις</h2>
+    <div class="kpis" id="kpis"></div>
+    <div>
+      <button class="small-btn" onclick="seed()">Δείγμα δεδομένων</button>
+      <button class="small-btn" onclick="clearRides()">Καθαρισμός</button>
+    </div>
+
+    <h2>Unit economics ανά κούρσα</h2>
+    <div class="card">
+      <div class="sl"><div class="row"><span>Προμήθεια πλατφόρμας</span><b id="vCom"></b></div><input type="range" id="com" min="10" max="35" value="20"></div>
+      <div class="sl"><div class="row"><span>Ασφάλιση ανά κούρσα</span><b id="vIns"></b></div><input type="range" id="ins" min="0" max="150" value="40"></div>
+      <div class="sl"><div class="row"><span>Υποστήριξη/λειτουργία ανά κούρσα</span><b id="vOps"></b></div><input type="range" id="ops" min="0" max="150" value="30"></div>
+      <div class="sl"><div class="row"><span>Σταθερά έξοδα / μήνα</span><b id="vFix"></b></div><input type="range" id="fix" min="500" max="8000" step="100" value="3000"></div>
+      <div id="econ" style="margin-top:6px"></div>
+      <p class="note">Η τιμή των ρυθμιστικών είναι υπόθεση για δοκιμή, όχι πραγματικό κόστος. Επιβεβαίωσε ασφάλιση και προμήθειες πριν από οποιαδήποτε απόφαση.</p>
+    </div>
+
+    <h2>Πριν ξεκινήσει το pilot</h2>
+    <div class="card" style="font-size:13.5px;line-height:1.7">
+      ☐ Επιβεβαίωση με Τμήμα Οδικών Μεταφορών: μεταφορά επιβατών με δίκυκλο<br>
+      ☐ Τι άδεια χρειάζεται ο οδηγός<br>
+      ☐ Ασφάλιση επαγγελματικής μεταφοράς επιβάτη<br>
+      ☐ Άδεια για την πλατφόρμα<br>
+      ☐ Ξεχωριστή συμφωνία με τους riders (δεν καλύπτονται από delivery όρους)
+    </div>
+  </div>
+  <nav class="nav"><button onclick="go('home')">🏠<b>Κράτηση</b></button><button class="on">📊<b>Pilot</b></button></nav>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ---------- Τιμολόγηση (τιμές δείγματος, αλλάζουν εδώ) ----------
+const PRICE = {
+  moto:{base:1.50, perKm:0.55, wait:0.20, over:0.35, min:3.00, name:'Μηχανή', rider:'Honda PCX 125', icon:'🛵'},
+  car: {base:2.50, perKm:0.85, wait:0.30, over:0.50, min:4.50, name:'Mini car', rider:'Toyota Aygo', icon:'🚗'},
+  errandFee:1.00,          // πάγια χρέωση Errand
+  returnDiscount:0.15      // έκπτωση στο σκέλος επιστροφής
+};
+const SERVICES = {
+  quick:{label:'Quick Ride', desc:'Σε παίρνει από το σπίτι και σε πάει στον προορισμό σου.', rt:false},
+  return:{label:'Return Ride', desc:'Σε πάει, σε περιμένει και σε φέρνει πίσω.', rt:true},
+  errand:{label:'Errand Ride', desc:'Μικρή δουλειά: σε πάει, περιμένει όσο την κάνεις και σε επιστρέφει.', rt:true}
+};
+// Προσεγγιστικές συντεταγμένες (demo) για υπολογισμό απόστασης
+const PLACES = [
+  {name:'Σπίτι', lat:35.1700, lng:33.3600},
+  {name:'👵 Γιαγιά (Στρόβολος)', lat:35.1450, lng:33.3400},
+  {name:'🛒 Alphamega Έγκωμη', lat:35.1530, lng:33.3330},
+  {name:'📦 ACS Λευκωσία', lat:35.1750, lng:33.3720},
+  {name:'💊 Φαρμακείο Ελευθερίας', lat:35.1730, lng:33.3640},
+  {name:'🎓 Πανεπιστήμιο Κύπρου', lat:35.1470, lng:33.4090},
+  {name:'🏥 Νοσοκομείο Λευκωσίας', lat:35.1620, lng:33.3490}
+];
+const HOME = PLACES[0];
+const SAVED = PLACES.slice(1,4);
+const plain = s => s.replace(/^\S+\s/,'');
+function distKm(a,b){ // απόσταση ευθείας × 1.3 (προσέγγιση οδικής)
+  const R=6371, rad=x=>x*Math.PI/180;
+  const dLat=rad(b.lat-a.lat), dLng=rad(b.lng-a.lng);
+  const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+  return Math.max(0.8, Math.round(2*R*Math.asin(Math.sqrt(h))*1.3*10)/10);
+}
+const S={svc:'quick',veh:'moto',dest:null,km:0,wait:10,women:false,note:'',phase:0,waited:0,overtime:0,timerId:null,stars:0,accept:0,pin:'',rider:null};
+const $=id=>document.getElementById(id);
+const eur=n=>'€'+n.toFixed(2).replace('.',',');
+const isRT=()=>SERVICES[S.svc].rt;
+
+// ---------- Οθόνη κράτησης ----------
+$('placeList').innerHTML=PLACES.slice(1).map(p=>`<option value="${plain(p.name)}">`).join('');
+SAVED.forEach(p=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=p.name;
+  b.onclick=()=>{$('to').value=plain(p.name);setDest();};$('chips').appendChild(b);
+});
+function setDest(){
+  const v=$('to').value.trim();
+  const m=PLACES.slice(1).find(p=>plain(p.name).toLowerCase()===v.toLowerCase());
+  S.dest = m ? m : (v ? {name:v,lat:HOME.lat+0.018,lng:HOME.lng+0.02,custom:true} : null);
+  S.km = S.dest ? (m?distKm(HOME,m):3.0) : 0;
+  [...$('chips').children].forEach((c,i)=>c.classList.toggle('sel',!!m&&SAVED[i]===m));
+  refresh();
+}
+$('to').addEventListener('input',setDest);
+function segBind(id,fn){[...$(id).children].forEach(b=>b.onclick=()=>{[...$(id).children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');fn(b.dataset.v);});}
+segBind('svcSeg',v=>{S.svc=v;if(v==='errand'&&S.wait<20)S.wait=20;if(v==='return'&&S.wait>20)S.wait=10;refresh();});
+segBind('vehSeg',v=>{S.veh=v;refresh();});
+segBind('whenSeg',v=>{if(v==='later'){toast('Προγραμματισμός: εκτός MVP');segSet('whenSeg','now');}});
+function segSet(id,v){[...$(id).children].forEach(c=>c.classList.toggle('sel',c.dataset.v===v));}
+$('wMinus').onclick=()=>{S.wait=Math.max(0,S.wait-5);refresh();};
+$('wPlus').onclick=()=>{S.wait=Math.min(60,S.wait+5);refresh();};
+$('womenT').onclick=()=>{S.women=!S.women;refresh();};
+$('note').oninput=e=>S.note=e.target.value;
+function refresh(){
+  $('svcDesc').textContent=SERVICES[S.svc].desc;
+  $('waitRow').style.display=isRT()?'flex':'none';
+  $('noteRow').style.display=S.svc==='errand'?'block':'none';
+  $('waitV').textContent=S.wait+'′';
+  $('womenT').classList.toggle('on',S.women);
+  $('toQuote').disabled=!S.dest;
+  $('fromPrice').textContent=S.dest?eur(quote().total):'';
+}
+$('toQuote').onclick=()=>go('quote');
+
+// ---------- Υπολογισμός τιμής ----------
+function quote(){
+  const P=PRICE[S.veh], items=[['Βασική χρέωση',P.base],[`Μετάβαση ${S.km.toFixed(1).replace(".",",")} χλμ`,S.km*P.perKm]];
+  if(isRT()){
+    items.push([`Επιστροφή ${S.km.toFixed(1).replace(".",",")} χλμ (−${PRICE.returnDiscount*100}%)`,S.km*P.perKm*(1-PRICE.returnDiscount)]);
+    if(S.wait) items.push([`Αναμονή ${S.wait}′`,S.wait*P.wait]);
+  }
+  if(S.svc==='errand') items.push(['Υπηρεσία Errand',PRICE.errandFee]);
+  let total=items.reduce((a,b)=>a+b[1],0);
+  if(total<P.min){items.push(['Ελάχιστη χρέωση (συμπλήρωμα)',P.min-total]);total=P.min;}
+  return {items,total};
+}
+
+// ---------- Πλοήγηση ----------
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $('s-'+id).classList.add('on');
+  if(id==='quote')renderQuote();
+  if(id==='pilot')renderPilot();
+}
+function renderQuote(){
+  const q=quote(),P=PRICE[S.veh];
+  $('mapQ').innerHTML=mapSVG(-1);
+  $('qBadges').innerHTML=`<span class="badge">${P.icon} ${SERVICES[S.svc].label}</span><span class="badge">📏 ${S.km.toFixed(1).replace(".",",")} χλμ</span>`+(S.women?'<span class="badge ok">♀ προτίμηση οδηγού</span>':'');
+  $('breakdown').innerHTML=q.items.map(([k,v])=>`<div class="line"><span>${k}</span><span>${eur(v)}</span></div>`).join('')+`<div class="line total"><span>Σύνολο</span><span>${eur(q.total)}</span></div>`;
+  $('qNote').innerHTML=(isRT()?`Αν καθυστερήσεις πέρα από την αναμονή που έκλεισες, κάθε επιπλέον λεπτό χρεώνεται <b>${eur(P.over)}</b>. `:'')+'Η τιμή φαίνεται πριν την αποδοχή και δεν αλλάζει από την κίνηση.';
+  $('ctaPrice').textContent=eur(q.total);
+}
+$('bookBtn').onclick=()=>{
+  go('search');
+  S.accept=30+Math.floor(Math.random()*90); // προσομοίωση χρόνου αποδοχής (δευτ.)
+  setTimeout(()=>{
+    S.phase=0;S.waited=0;S.overtime=0;
+    S.pin=String(1000+Math.floor(Math.random()*9000));
+    S.rider=S.women?{n:'Maria',i:'MA',p:'MHK 517'}:{n:'Andreas',i:'AN',p:'MHK 482'};
+    go('trip');renderTrip();
+  },2200);
+};
+
+// ---------- Φάσεις διαδρομής ----------
+function phases(){
+  const d=plain(S.dest.name),etaGo=Math.max(3,Math.round(S.km*2.2));
+  const p=[
+    {t:'Ο οδηγός έρχεται',d:'Φτάνει σε ~3′ · Σπίτι'},
+    {t:'Ο οδηγός είναι έξω!',d:'Δώσε του τον κωδικό PIN και φόρεσε το κράνος',pin:true},
+    {t:'Πάμε προς '+d,d:'Άφιξη σε ~'+etaGo+'′'}
+  ];
+  if(isRT()){p.push({t:S.svc==='errand'?'Κάνεις τη δουλειά σου':'Ο οδηγός σε περιμένει',wait:true});p.push({t:'Επιστροφή στο σπίτι',d:'Άφιξη σε ~'+etaGo+'′'});}
+  return p;
+}
+function renderTrip(){
+  const P=phases(),cur=P[S.phase],V=PRICE[S.veh];
+  $('rPic').textContent=S.rider.i;$('rName').textContent=S.rider.n;$('rPlate').textContent=S.rider.p;
+  $('rVeh').textContent='★ 4,9 · '+V.rider;
+  $('mapT').innerHTML=mapSVG(S.phase);
+  let box=`<div class="lbl" style="font-size:21px;font-weight:800">${cur.t}</div>`;
+  if(cur.wait){
+    box+=`<div class="card" style="margin-top:10px;text-align:center"><div class="sub">Αναμονή που έκλεισες: ${S.wait}′${S.svc==='errand'&&S.note?' · '+S.note:''}</div><div class="timer" id="timer">00:00</div><div class="sub" id="otLine">Χωρίς επιπλέον χρέωση</div></div>`;
+  } else box+=`<div class="sub">${cur.d}</div>`+(cur.pin?`<div class="pin">${S.pin}</div>`:'');
+  $('phaseBox').innerHTML=box;
+  $('steps').innerHTML=P.map((x,i)=>`<div class="st ${i<S.phase?'done':i===S.phase?'now':''}"><i>${i<S.phase?'✓':i+1}</i>${x.t}</div>`).join('');
+  const bot=$('tripBottom');
+  if(cur.wait){bot.innerHTML=`<button class="cta" id="goBtn"><span>Είμαι έτοιμος/η, πάμε</span><span>${V.icon}</span></button>`;$('goBtn').onclick=advance;startTimer();}
+  else if(S.phase===P.length-1){bot.innerHTML=`<button class="cta dark" id="arrBtn"><span>Έφτασα</span><span>✓</span></button>`;$('arrBtn').onclick=finish;}
+  else bot.innerHTML='';
+}
+function startTimer(){
+  clearInterval(S.timerId);
+  const rate=PRICE[S.veh].over;
+  S.timerId=setInterval(()=>{ // demo: 1 δευτ. = 1 λεπτό
+    S.waited++;const el=$('timer');if(!el)return clearInterval(S.timerId);
+    el.textContent=String(S.waited).padStart(2,'0')+':00';
+    S.overtime=Math.max(0,S.waited-S.wait);
+    if(S.overtime>0){el.classList.add('over');$('otLine').innerHTML=`<b style="color:var(--warn)">+${S.overtime}′ επιπλέον · ${eur(S.overtime*rate)}</b>`;}
+    else $('otLine').textContent=`${S.wait-S.waited}′ χωρίς επιπλέον χρέωση`;
+  },1000);
+}
+function advance(){clearInterval(S.timerId);const P=phases();if(S.phase<P.length-1){S.phase++;renderTrip();}else finish();}
+$('demoNext').onclick=advance;
+
+function finish(){
+  clearInterval(S.timerId);
+  const q=quote(),ot=S.overtime*PRICE[S.veh].over,total=q.total+ot;
+  $('receipt').innerHTML=q.items.map(([k,v])=>`<div class="line"><span>${k}</span><span>${eur(v)}</span></div>`).join('')+
+    (ot?`<div class="line" style="color:var(--warn)"><span>Επιπλέον αναμονή ${S.overtime}′</span><span>${eur(ot)}</span></div>`:'')+
+    `<div class="line total"><span>Πληρώθηκε</span><span>${eur(total)}</span></div>`;
+  saveRide({ts:Date.now(),svc:S.svc,veh:S.veh,km:S.km*(isRT()?2:1),fare:total,accept:S.accept,rt:isRT()});
+  renderStars();go('done');
+}
+function renderStars(){$('stars').innerHTML=[1,2,3,4,5].map(n=>`<span class="${n<=S.stars?'on':''}" onclick="S.stars=${n};renderStars();toast('Ευχαριστούμε!')">★</span>`).join('');}
+function reset(){
+  S.dest=null;S.km=0;S.stars=0;S.note='';S.svc='quick';S.wait=10;
+  $('to').value='';$('note').value='';segSet('svcSeg','quick');refresh();
+  [...$('chips').children].forEach(c=>c.classList.remove('sel'));go('home');
+}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800);}
+
+// ---------- Pilot dashboard ----------
+const KEY='steall-rides';
+const loadRides=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}};
+function saveRide(r){try{const a=loadRides();a.push(r);localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function clearRides(){try{localStorage.removeItem(KEY);}catch(e){}renderPilot();}
+function seed(){
+  const a=[];for(let i=0;i<14;i++){const rt=Math.random()<.55,km=(1.5+Math.random()*4)*(rt?2:1);
+    a.push({ts:Date.now()-i*3600e3,svc:rt?(Math.random()<.4?'errand':'return'):'quick',veh:Math.random()<.8?'moto':'car',km,fare:Math.max(3,1.5+km*.5+(rt?2:0)),accept:30+Math.random()*90,rt});}
+  try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}renderPilot();
+}
+function renderPilot(){
+  const a=loadRides(),n=a.length,avg=f=>n?a.reduce((s,r)=>s+f(r),0)/n:0;
+  const avgFare=avg(r=>r.fare),avgKm=avg(r=>r.km),avgAcc=avg(r=>r.accept),rtPct=n?a.filter(r=>r.rt).length/n*100:0;
+  $('kpis').innerHTML=[
+    ['Κούρσες',n],['Μέσο έσοδο',n?eur(avgFare):'—'],['Μέση απόσταση',n?avgKm.toFixed(1).replace('.',',')+' χλμ':'—'],
+    ['Χρόνος αποδοχής',n?Math.round(avgAcc)+' δευτ.':'—'],['Με επιστροφή',n?Math.round(rtPct)+'%':'—'],['Επαναλαμβανόμενοι','Θέλει πραγματικούς χρήστες']
+  ].map(([k,v])=>`<div class="kpi"><b>${v}</b><small>${k}</small></div>`).join('');
+  econ(n?avgFare:6.0,n);
+}
+function econ(fare,n){
+  const com=+$('com').value/100,ins=+$('ins').value/100,ops=+$('ops').value/100,fix=+$('fix').value;
+  $('vCom').textContent=Math.round(com*100)+'%';$('vIns').textContent=eur(ins);$('vOps').textContent=eur(ops);$('vFix').textContent=eur(fix);
+  const gross=fare*com,pay=fare*0.015+0.10,contrib=gross-pay-ins-ops;
+  const be=contrib>0?Math.ceil(fix/contrib/30):null;
+  $('econ').innerHTML=
+   `<div class="line"><span>Μέση χρέωση ${n?'':'(υπόθεση)'}</span><span>${eur(fare)}</span></div>`+
+   `<div class="line"><span>Στον οδηγό</span><span>${eur(fare-gross)}</span></div>`+
+   `<div class="line"><span>Έσοδο πλατφόρμας</span><span>${eur(gross)}</span></div>`+
+   `<div class="line"><span>Πληρωμές (1,5% + €0,10)</span><span>−${eur(pay)}</span></div>`+
+   `<div class="line"><span>Ασφάλιση + λειτουργία</span><span>−${eur(ins+ops)}</span></div>`+
+   `<div class="line total" style="color:${contrib>0?'var(--ok)':'var(--warn)'}"><span>Περιθώριο/κούρσα</span><span>${eur(contrib)}</span></div>`+
+   `<div class="line"><span>Κούρσες/ημέρα για να καλυφθούν τα σταθερά</span><span>${be?be:'δεν βγαίνει'}</span></div>`;
+}
+['com','ins','ops','fix'].forEach(id=>$(id).addEventListener('input',renderPilot));
+
+// ---------- Σχηματικός χάρτης ----------
+function mapSVG(phase){
+  const A=[80,160],B=[320,60];let bike=null;
+  if(phase===0)bike=[55,100];else if(phase===1)bike=A;else if(phase===2)bike=[200,110];else if(phase===3)bike=B;else if(phase===4)bike=[200,110];
+  const route=`M${A[0]},${A[1]} L${A[0]},110 L${B[0]},110 L${B[0]},${B[1]}`;
+  return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="#E9E5DC"/>
+  <g stroke="#fff" stroke-width="14" fill="none"><path d="M0,110H400"/><path d="M80,0V210"/><path d="M320,0V210"/><path d="M200,0V210" stroke-width="8"/><path d="M0,40H400" stroke-width="8"/><path d="M0,180H400" stroke-width="8"/></g>
+  <rect x="100" y="125" width="80" height="40" rx="6" fill="#D7E4CF"/><rect x="220" y="20" width="80" height="70" rx="6" fill="#D7E4CF"/>
+  <path d="${route}" stroke="#16161A" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <circle cx="${A[0]}" cy="${A[1]}" r="9" fill="#16161A"/><text x="${A[0]+14}" y="${A[1]+5}" font-size="12" font-weight="700">Σπίτι</text>
+  <rect x="${B[0]-8}" y="${B[1]-8}" width="16" height="16" rx="3" fill="#FF5A1F"/>
+  ${bike?`<g transform="translate(${bike[0]},${bike[1]})"><circle r="16" fill="#FF5A1F" opacity=".2"/><circle r="11" fill="#FF5A1F"/><text y="5" text-anchor="middle" font-size="12">${PRICE[S.veh].icon}</text></g>`:''}</svg>`;
+}
+refresh();
+</script>
+</body>
+</html>
