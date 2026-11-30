@@ -1,0 +1,61 @@
+{
+  "_readme": "ONE place for brand tokens + site settings. All values are NEUTRAL PLACEHOLDERS until Stella decides palette, typography and logo.",
+
+  "brand": {
+    "colors": {
+      "bg": "#ffffff",
+      "surface": "#f4f4f4",
+      "text": "#111111",
+      "muted": "#666666",
+      "primary": "#111111",
+      "onPrimary": "#ffffff",
+      "accent": "#888888",
+      "border": "#dddddd"
+    },
+    "fonts": {
+      "heading": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "body": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "googleFontsUrl": ""
+    },
+    "radius": "6px",
+    "maxWidth": "1080px",
+    "logo": { "text": "Steall", "image": "" }
+  },
+
+  "site": {
+    "name": "Steall",
+    "url": "https://steall.example",
+    "defaultLang": "el",
+    "languages": ["el", "en"],
+    "ogImage": "/assets/og-placeholder.png"
+  },
+
+  "contact": {
+    "email": "hello@steall.example",
+    "whatsapp": "35700000000",
+    "instagram": ""
+  },
+
+  "orders": {
+    "_note": "Open decisions: null = not decided yet (shown as 'TBD' in the site).",
+    "lastChristmasOrderDate": "2026-12-15",
+    "currency": "EUR",
+    "serviceFeeTiers": [
+      { "id": "small", "label": { "el": "Μικρή παραγγελία", "en": "Small order" }, "fee": null },
+      { "id": "medium", "label": { "el": "Μεσαία παραγγελία", "en": "Medium order" }, "fee": null },
+      { "id": "large", "label": { "el": "Μεγάλη παραγγελία", "en": "Large order" }, "fee": null }
+    ],
+    "deliveryMethods": [
+      { "id": "acs", "label": { "el": "Courier ACS", "en": "ACS courier" } },
+      { "id": "boxnow", "label": { "el": "Box Now locker", "en": "Box Now locker" } },
+      { "id": "pickup", "label": { "el": "Παραλαβή από Steall", "en": "Pickup from Steall" } }
+    ],
+    "paymentMethod": null,
+    "vatInvoicing": null
+  },
+
+  "goals": {
+    "paidConciergeOrdersTarget": null,
+    "reviewDate": "2026-12-15"
+  }
+}

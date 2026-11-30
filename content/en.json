@@ -1,0 +1,107 @@
+{
+  "_readme": "Edit the copy here. Keep keys identical in el.json. Paragraph arrays = one <p> per item. Lines marked DRAFT need Stella / legal review.",
+  "meta": {
+    "title": "Steall – Steal it. Or let Steall do it.",
+    "description": "Designs you can print yourself, or let Steall customise, print and ship for you. Cyprus."
+  },
+  "nav": { "home": "Home", "howItWorks": "How it works", "order": "Order request", "terms": "Terms", "privacy": "Privacy & cookies", "menu": "Menu", "langSwitch": "Ελληνικά", "categories": "Categories" },
+  "tagline": "Steal it. Or let Steall do it.",
+  "home": {
+    "heroTitle": "Steal it. Or let Steall do it.",
+    "heroText": "Beautiful designs from Cyprus. Download the print-ready file and make it yourself, or let us customise, print and ship it for you.",
+    "ctaBrowse": "Browse designs",
+    "ctaHow": "How it works",
+    "twoWaysTitle": "Two ways to get a design",
+    "categoriesTitle": "Categories",
+    "featuredTitle": "Featured",
+    "deadlineNotice": "Christmas orders: last order date {date}."
+  },
+  "options": {
+    "steal": {
+      "name": "Steal it",
+      "tag": "DIY",
+      "short": "Download the print-ready file and spec sheet, and print it at the recommended copy center.",
+      "cta": "Steal it",
+      "includes": ["Print-ready file", "Spec sheet (size, paper/material)", "Recommended copy center (name & address)"]
+    },
+    "concierge": {
+      "name": "Let Steall do it",
+      "tag": "We do it",
+      "short": "We customise the design, you approve a digital proof, we print, pick up and ship.",
+      "cta": "Let Steall do it",
+      "includes": ["Design customisation", "Digital proof for your approval", "Ordering, pick-up and shipping (ACS / Box Now / pickup)"]
+    }
+  },
+  "category": { "empty": "Products coming soon.", "backToAll": "All categories" },
+  "product": {
+    "placeholderBadge": "Demo product",
+    "price": "Price",
+    "free": "Free",
+    "tbd": "TBD",
+    "specs": "Spec sheet",
+    "copyCenter": "Recommended copy center",
+    "copyCenterTbd": "To be confirmed",
+    "productCost": "Product cost",
+    "serviceFee": "Service fee",
+    "personalisation": "Personalisation",
+    "personalUse": "For personal use only. No resale.",
+    "unavailableDiy": "This item is available only through Steall (not as a DIY file).",
+    "fileSoon": "File coming soon."
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Every design has two options. Pick the one that suits you.",
+    "stealTitle": "Option 1 – Steal it (DIY)",
+    "stealSteps": ["Choose a design and click “Steal it”.", "Download the print-ready file and the spec sheet.", "Take it to the recommended copy center (or any print shop) and print it."],
+    "conciergeTitle": "Option 2 – Let Steall do it",
+    "conciergeSteps": ["Choose a design and send an order request.", "We customise the design and send you a digital proof.", "You approve the proof – nothing is printed before that.", "You pay the product cost + the flat service fee.", "We order at our partner, pick up and ship (ACS courier, Box Now locker or pickup)."],
+    "deadlineTitle": "Christmas deadline",
+    "deadlineText": "Last Christmas order date: {date}."
+  },
+  "order": {
+    "title": "Order request",
+    "intro": "Fill in the form. We will reply by email or WhatsApp with next steps and a payment link. Nothing is charged now.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "product": "Product",
+    "option": "Option",
+    "details": "Personalisation details (names, text, sizes, colours…)",
+    "delivery": "Delivery method",
+    "deliveryNote": "Shipping address or locker / pickup details",
+    "chooseProduct": "— choose —",
+    "consentProof": "I understand a digital proof must be approved by me before printing.",
+    "consentNoReturns": "I understand personalised items cannot be returned. (DRAFT – confirm legal wording)",
+    "consentPrivacy": "I have read the Privacy policy.",
+    "submit": "Send request",
+    "whatsapp": "Or send via WhatsApp",
+    "thanksTitle": "Thank you!",
+    "thanksText": "We received your request and will reply shortly.",
+    "requiredNote": "All fields marked * are required."
+  },
+  "terms": {
+    "title": "Terms of service",
+    "draftNotice": "DRAFT – to be reviewed before launch.",
+    "sections": [
+      { "h": "1. Two options", "p": ["“Steal it”: you receive a digital file and spec sheet and produce the item yourself. “Let Steall do it”: Steall customises, orders, picks up and ships."] },
+      { "h": "2. Proof approval", "p": ["For Steall-made orders, production starts only after you approve a digital proof."] },
+      { "h": "3. Payment", "p": ["Concierge orders: product cost + flat service fee, paid upfront via a payment link we send you. Payment method: TBD."] },
+      { "h": "4. Returns", "p": ["Personalised items cannot be returned or refunded, except if defective or not matching the approved proof. (DRAFT – confirm legal wording / consumer law)"] },
+      { "h": "5. Licence", "p": ["Designs are for personal use only. Resale or commercial use is not permitted."] },
+      { "h": "6. Delivery", "p": ["Shipping via ACS courier, Box Now locker or pickup. Last Christmas order date: {date}."] }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy & cookies",
+    "draftNotice": "DRAFT – to be reviewed before launch (GDPR).",
+    "sections": [
+      { "h": "Who we are", "p": ["Steall, Cyprus. Contact: {email}."] },
+      { "h": "Data we collect", "p": ["Only what you enter in the order form (name, email, phone, delivery details, personalisation) so we can process your request."] },
+      { "h": "Why and how long", "p": ["To handle your order and communicate with you. Retention period: TBD."] },
+      { "h": "Your rights", "p": ["You can request access, correction or deletion of your data at any time by contacting us."] },
+      { "h": "Cookies", "p": ["This site does not use tracking or advertising cookies. If analytics are added later, this page will be updated and consent requested."] }
+    ]
+  },
+  "footer": { "rights": "© {year} Steall. All rights reserved.", "madeIn": "Made in Cyprus" },
+  "notFound": { "title": "Page not found", "text": "This page doesn't exist.", "home": "Back to home" }
+}
