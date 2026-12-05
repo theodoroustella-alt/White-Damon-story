@@ -4,7 +4,7 @@
     "title": "Steall – Steal it. Or let Steall do it.",
     "description": "Designs you can print yourself, or let Steall customise, print and ship for you. Cyprus."
   },
-  "nav": { "home": "Home", "howItWorks": "How it works", "order": "Order request", "terms": "Terms", "privacy": "Privacy & cookies", "menu": "Menu", "langSwitch": "Ελληνικά", "categories": "Categories" },
+  "nav": { "home": "Home", "howItWorks": "How it works", "order": "Order request", "terms": "Terms", "privacy": "Privacy & cookies", "menu": "Menu", "langSwitch": "Greek", "breadcrumb": "Breadcrumb", "categories": "Categories" },
   "tagline": "Steal it. Or let Steall do it.",
   "home": {
     "heroTitle": "Steal it. Or let Steall do it.",
@@ -85,7 +85,7 @@
     "sections": [
       { "h": "1. Two options", "p": ["“Steal it”: you receive a digital file and spec sheet and produce the item yourself. “Let Steall do it”: Steall customises, orders, picks up and ships."] },
       { "h": "2. Proof approval", "p": ["For Steall-made orders, production starts only after you approve a digital proof."] },
-      { "h": "3. Payment", "p": ["Concierge orders: product cost + flat service fee, paid upfront via a payment link we send you. Payment method: TBD."] },
+      { "h": "3. Payment", "p": ["“Let Steall do it” orders: product cost + flat service fee, paid upfront via a payment link we send you. Payment method: TBD."] },
       { "h": "4. Returns", "p": ["Personalised items cannot be returned or refunded, except if defective or not matching the approved proof. (DRAFT – confirm legal wording / consumer law)"] },
       { "h": "5. Licence", "p": ["Designs are for personal use only. Resale or commercial use is not permitted."] },
       { "h": "6. Delivery", "p": ["Shipping via ACS courier, Box Now locker or pickup. Last Christmas order date: {date}."] }

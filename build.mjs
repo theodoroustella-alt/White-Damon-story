@@ -63,9 +63,9 @@ ${cfg.brand.fonts.googleFontsUrl ? `<link rel="stylesheet" href="${esc(cfg.brand
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href="${base(lang)}/">${logo}</a>
+    <a class="lang" href="/${other}${path}" hreflang="${other}">${esc(t.nav.langSwitch)}</a>
     <nav class="nav" aria-label="${esc(t.nav.menu)}">
-      ${navLinks.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}
-      <a class="lang" href="/${other}${path}" hreflang="${other}" lang="${other}">${esc(t.nav.langSwitch)}</a>
+      ${navLinks.map(([h, l]) => `<a href="${h}"${h === `${base(lang)}${path}` ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}
     </nav>
   </div>
 </header>
@@ -108,6 +108,7 @@ function optionCards(lang) {
     <ul>${o[k].includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
   </section>`).join('')}</div>`;
 }
+const crumbs = (lang, trail) => `<nav class="crumbs" aria-label="${esc(copy[lang].nav.breadcrumb)}"><ol>${[[`${base(lang)}/`, copy[lang].nav.home], ...trail].map(([h, l], i, a) => i === a.length - 1 ? `<li aria-current="page">${esc(l)}</li>` : `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ol></nav>`;
 const list = (items, tag = 'ul') => `<${tag}>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>`;
 const deadline = (lang) => fmtDate(cfg.orders.lastChristmasOrderDate, lang);
 
@@ -132,7 +133,7 @@ function categoryPage(lang, c) {
   const t = copy[lang];
   const items = products.filter((p) => p.category === c.slug);
   const body = `
-<p><a href="${base(lang)}/#categories">← ${esc(t.category.backToAll)}</a></p>
+${crumbs(lang, [[null, c.name[lang]]])}
 <h1>${esc(c.name[lang])}</h1>
 <p class="lead">${esc(c.description[lang])}</p>
 ${items.length ? `<div class="grid">${items.map((p) => productCard(p, lang)).join('')}</div>` : `<p>${esc(t.category.empty)}</p>`}`;
@@ -162,7 +163,7 @@ function productPage(lang, p) {
     ? `<a class="btn" href="/files/${esc(s.file)}" download>${esc(o.steal.cta)}</a>`
     : s.file
       ? `<a class="btn" href="${orderUrl('steal')}">${esc(o.steal.cta)}</a>`
-      : `<span class="btn disabled" aria-disabled="true">${esc(o.steal.cta)}</span> <small class="muted">${esc(pt.fileSoon)}</small>`}
+      : `<span class="btn disabled" aria-disabled="true">${esc(o.steal.cta)}</span> <small class="muted note">${esc(pt.fileSoon)}</small>`}
 </section>`;
   } else {
     steal = `<section class="panel"><span class="badge">${esc(o.steal.tag)}</span><h2>${esc(o.steal.name)}</h2><p class="muted">${esc(pt.unavailableDiy)}</p></section>`;
@@ -187,7 +188,7 @@ function productPage(lang, p) {
   }
 
   const body = `
-<p><a href="${base(lang)}/category/${c.slug}/">← ${esc(c.name[lang])}</a></p>
+${crumbs(lang, [[`${base(lang)}/category/${c.slug}/`, c.name[lang]], [null, p.name[lang]]])}
 <div class="product">
   <div>${productImage(p, lang)}</div>
   <div>
@@ -239,10 +240,10 @@ function orderPage(lang) {
   <div data-concierge-only>
     <label>${esc(f.delivery)}<select name="delivery">${cfg.orders.deliveryMethods.map((d) => `<option value="${d.id}">${esc(d.label[lang])}</option>`).join('')}</select></label>
     <label>${esc(f.deliveryNote)}<textarea name="delivery_note" rows="2"></textarea></label>
-    <label class="check"><input type="checkbox" name="consent_proof" required> ${esc(f.consentProof)}</label>
-    <label class="check"><input type="checkbox" name="consent_no_returns" required> ${esc(f.consentNoReturns)}</label>
+    <label class="check"><input type="checkbox" name="consent_proof" required> <span>${esc(f.consentProof)}</span></label>
+    <label class="check"><input type="checkbox" name="consent_no_returns" required> <span>${esc(f.consentNoReturns)}</span></label>
   </div>
-  <label class="check"><input type="checkbox" name="consent_privacy" required> ${esc(f.consentPrivacy)} (<a href="${base(lang)}/privacy/">${esc(t.nav.privacy)}</a>)</label>
+  <label class="check"><input type="checkbox" name="consent_privacy" required> <span>${esc(f.consentPrivacy)} (<a href="${base(lang)}/privacy/">${esc(t.nav.privacy)}</a>)</span></label>
   <p><button class="btn" type="submit">${esc(f.submit)}</button>
   <button class="btn ghost" type="button" id="wa-btn">${esc(f.whatsapp)}</button></p>
 </form>`;

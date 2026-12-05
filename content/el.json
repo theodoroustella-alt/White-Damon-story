@@ -4,7 +4,7 @@
     "title": "Steall – Steal it. Or let Steall do it.",
     "description": "Σχέδια που μπορείς να εκτυπώσεις μόνος σου ή να αναθέσεις στη Steall να τα εξατομικεύσει, εκτυπώσει και στείλει. Κύπρος."
   },
-  "nav": { "home": "Αρχική", "howItWorks": "Πώς λειτουργεί", "order": "Αίτημα παραγγελίας", "terms": "Όροι χρήσης", "privacy": "Απόρρητο & cookies", "menu": "Μενού", "langSwitch": "English", "categories": "Κατηγορίες" },
+  "nav": { "home": "Αρχική", "howItWorks": "Πώς λειτουργεί", "order": "Αίτημα παραγγελίας", "terms": "Όροι χρήσης", "privacy": "Απόρρητο & cookies", "menu": "Μενού", "langSwitch": "English", "breadcrumb": "Διαδρομή", "categories": "Κατηγορίες" },
   "tagline": "Steal it. Or let Steall do it.",
   "home": {
     "heroTitle": "Steal it. Or let Steall do it.",
