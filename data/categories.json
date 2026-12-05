@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "christmas-cards",
+    "name": { "el": "Χριστουγεννιάτικες κάρτες & καρτ ποστάλ", "en": "Christmas cards & postcards" },
+    "description": { "el": "Εκτυπώσιμες κάρτες για χαρτί και φωτοτυπικό.", "en": "Printable cards for paper and the copy center." },
+    "production": "copy-center"
+  },
+  {
+    "slug": "posters",
+    "name": { "el": "Αφίσες & εκτυπώσεις", "en": "Posters & prints" },
+    "description": { "el": "Αφίσες και εκτυπώσεις σε διάφορα μεγέθη.", "en": "Posters and prints in various sizes." },
+    "production": "copy-center"
+  },
+  {
+    "slug": "mugs-tshirts",
+    "name": { "el": "Κούπες & μπλουζάκια", "en": "Mugs & t-shirts" },
+    "description": { "el": "Εξατομικευμένα, παραγωγή από τη Stella.", "en": "Personalised, produced by Stella." },
+    "production": "in-house"
+  },
+  {
+    "slug": "engraved-gifts",
+    "name": { "el": "Δώρα με χάραξη Laser / UV", "en": "Laser / UV engraved gifts" },
+    "description": { "el": "Χαραγμένα δώρα με συνεργάτη (προς επιβεβαίωση).", "en": "Engraved gifts via a partner (to be confirmed)." },
+    "production": "partner"
+  },
+  {
+    "slug": "cyprus-rare",
+    "name": { "el": "Cyprus Rare", "en": "Cyprus Rare" },
+    "description": { "el": "Συλλογή εμπνευσμένη από τα σπάνια της Κύπρου. (Working title)", "en": "A collection inspired by Cyprus' rarities. (Working title)" },
+    "production": "mixed"
+  }
+]
