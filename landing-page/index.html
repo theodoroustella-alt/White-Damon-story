@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>foorBOSS – ο φούρπος εν ο βασιλιάς</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#f6f1e6;--ink:#14110d;--mut:#6f675a;--line:#e0d6c2;--acc:#14110d;--accbg:#14110d;--acctx:#fff;
+ --fut:#1f6b2a;--futl:#c8f25a;--bas:#a9702e;--basl:#f0cf93;--oth:#3a3550;--othl:#d9d4f2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.3px}.logo b{background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:6px;margin-left:2px}
+nav a{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink)}
+.hero{padding:34px 0 26px}
+.kick{display:inline-block;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut)}
+h1{font-weight:900;font-size:clamp(40px,9vw,92px);line-height:.98;letter-spacing:-.03em;margin:14px 0 18px}
+h1 s{text-decoration-thickness:.09em;text-decoration-color:#d4442b;color:#9b9384}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--futl) 62%)}
+.lead{font-size:clamp(17px,2.4vw,22px);max-width:640px;color:#3b352b}
+.lead b{color:var(--ink)}
+h2{font-weight:900;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.picker{display:grid;gap:14px;grid-template-columns:1fr;margin-top:8px}
+@media(min-width:760px){.picker{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;text-align:left;border:2px solid var(--ink);border-radius:20px;padding:22px 20px 20px;background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
+.card:focus-visible{outline:3px solid #2b6df0;outline-offset:3px}
+.card .em{font-size:46px;line-height:1}.card h3{font-weight:900;font-size:26px;margin-top:10px;letter-spacing:-.01em}
+.card p{color:var(--mut);font-size:15px;margin-top:4px}
+.tag{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px}
+.card[data-s=futsal] .tag{background:var(--futl);color:#13350f}.card[data-s=basket] .tag{background:var(--basl);color:#5a3511}.card[data-s=other] .tag{background:var(--othl);color:#2b2548}
+.card[aria-pressed=true]{box-shadow:0 6px 0 var(--ink);transform:translateY(-3px)}
+.card[data-s=futsal][aria-pressed=true]{background:var(--futl)}.card[data-s=basket][aria-pressed=true]{background:var(--basl)}.card[data-s=other][aria-pressed=true]{background:var(--othl)}
+.panel{margin-top:18px;border:2px solid var(--ink);border-radius:20px;padding:22px;background:#fff;display:none}
+.panel.on{display:block;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}.card{transition:none}}
+.panel h3{font-weight:900;font-size:24px}.panel p{color:#3b352b;margin-top:6px;max-width:560px}
+.btn{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:14px;font-weight:900;font-size:17px;text-decoration:none;border:2px solid var(--ink);background:var(--accbg);color:var(--acctx);cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.9}.btn.sec{background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+input{font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:12px;width:100%;max-width:360px;background:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.how{padding:54px 0 20px}
+.steps{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{border-top:4px solid var(--ink);padding-top:12px}.step .n{font-weight:900;font-size:14px;color:var(--mut)}
+.step h3{font-weight:900;font-size:21px;margin:4px 0}.step p{color:#3b352b;font-size:15px}
+.band{margin:44px 0 0;background:var(--ink);color:var(--bg);padding:34px 0}
+.band p{font-size:clamp(20px,3.4vw,30px);font-weight:900;letter-spacing:-.01em;max-width:760px}
+.band span{color:var(--futl)}
+footer{padding:26px 0 44px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav><div class="logo">foor<b>BOSS</b></div><a href="#pick">Διάλεξε άθλημα</a></nav>
+
+ <header class="hero">
+  <span class="kick">Για φαν. Όχι για trend.</span>
+  <h1>Βαρεθήκαμε το <s>πάτελ</s>.<br><em>Πάμε φούρπο.</em></h1>
+  <p class="lead">Όλοι οι φίλοι σου έγιναν επαγγελματίες: ρακέτες, ρούχα, ξόδεμα μια <b>κοπη ρριαλλια</b>… για trend. Εμείς μένουμε παραδοσιακά. <b>Φούρπος, φούτσαλ, μπάσκετ.</b> Εν χρειάζεται να ξέρεις. Εν χρειάζεται εξοπλισμό. Χρειάζεται μόνο να έρτεις.</p>
+ </header>
+
+ <section id="pick" aria-labelledby="ph">
+  <h2 id="ph">Τι παίζουμε;</h2>
+  <p class="sub">Διάλεξε άθλημα. Το κάθε ένα έχει δικά του γήπεδα τζιαι δικά του ματς.</p>
+  <div class="picker">
+   <button class="card" data-s="futsal" aria-pressed="false"><span class="tag">Έτοιμο</span><div class="em">⚽</div><h3>Φούτσαλ</h3><p>Είστε 5 στο τραπέζι; Κλείστε ματσάκι τζιαι βρείτε αντίπαλο.</p></button>
+   <button class="card" data-s="basket" aria-pressed="false"><span class="tag">Έτοιμο</span><div class="em">🏀</div><h3>Μπάσκετ</h3><p>Είσαι ψηλός; Παίξε μπάσκετ. Τσάιστα να κλωτσάς τις μάπες άδικα.</p></button>
+   <button class="card" data-s="other" aria-pressed="false"><span class="tag">Πες μας</span><div class="em">✨</div><h3>Άλλο άθλημα</h3><p>Ψήφισε ποιο να φτιάξουμε μετά.</p></button>
+  </div>
+
+  <div class="panel" id="p-futsal" role="region" aria-live="polite">
+   <h3>⚽ foorBOSS Φούτσαλ</h3>
+   <p>Φτιάχνεις ματς, στέλνεις το link, βρίσκετε την άλλη παρέα τζιαι πληρώνει ο καθένας το δικό του.</p>
+   <a class="btn" style="background:var(--fut)" href="https://claude.ai/artifact/VAZgfnhCsuEEAsSYWVacXm" target="_blank" rel="noopener">Άνοιξε το φούτσαλ →</a>
+   <p class="note">Πρωτότυπο με ψεύτικα δεδομένα. Το link ανοίγει μόνο αν έχεις πρόσβαση.</p>
+  </div>
+  <div class="panel" id="p-basket" role="region" aria-live="polite">
+   <h3>🏀 foorBOSS Basket</h3>
+   <p>Ίδια λογική, για καλαθιές τζιαι βολές. Βρίσκεις παρέα, γήπεδο τζιαι ματς στο επίπεδο που θέλεις.</p>
+   <a class="btn" style="background:var(--bas)" href="https://claude.ai/artifact/TAsZN89taHB1TCdqPze9h8" target="_blank" rel="noopener">Άνοιξε το μπάσκετ →</a>
+   <p class="note">Πρωτότυπο με ψεύτικα δεδομένα. Το link ανοίγει μόνο αν έχεις πρόσβαση.</p>
+  </div>
+  <div class="panel" id="p-other" role="region" aria-live="polite">
+   <h3>✨ Τι να φτιάξουμε μετά;</h3>
+   <div class="chips" id="chips">
+    <button class="chip" aria-pressed="false">Βόλεϊ</button><button class="chip" aria-pressed="false">Beach volley</button><button class="chip" aria-pressed="false">Τένις τραπεζιού</button><button class="chip" aria-pressed="false">Χάντμπολ</button><button class="chip" aria-pressed="false">Ρακέτες; Όχι.</button>
+   </div>
+   <input id="oth" placeholder="Ή γράψε δικό σου άθλημα" aria-label="Δικό σου άθλημα">
+   <br><button class="btn" id="vote" style="background:var(--oth)">Ψήφισε</button>
+   <p class="note" id="vnote">Δείγμα: η ψήφος σου μένει μόνο σε αυτή τη συσκευή. Δεν στέλνεται πουθενά ακόμα.</p>
+  </div>
+ </section>
+
+ <section class="how" aria-labelledby="hh">
+  <h2 id="hh">Τρία στάδια. Τίποτε άλλο.</h2>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3>Η παρέα σου</h3><p>Είστε 5 τζιαι θέλετε ματσάκι την άλλη Τρίτη στις 3:05; Ανοίγεις το ματς. Μεικτή παρέα; Εν πρόβλημα. Παίζετε.</p></div>
+   <div class="step"><div class="n">2</div><h3>Η άλλη παρέα</h3><p>Το ματς μένει ανοιχτό μέχρι να βρεθεί αντίπαλος. Σας λείπει ένας; Μπαίνει παίχτης που ψάχνει παρέα.</p></div>
+   <div class="step"><div class="n">3</div><h3>Κλείνετε τζιαι πληρώνετε</h3><p>Ο καθένας το δικό του ή όλοι μαζί. Σαν γεμίσει, κλειδώνει το γήπεδο.</p></div>
+  </div>
+ </section>
+</div>
+<div class="band"><div class="wrap"><p>Φτιάχτηκε για να σηκώσει τον κόσμο από τον καναπέ. <span>Να τον αθλητικοποιήσει.</span></p></div></div>
+<footer><div class="wrap">foorBOSS · πρωτότυπο για feedback · Κύπρος</div></footer>
+
+<script>
+const cards=[...document.querySelectorAll('.card')];
+const show=s=>{
+ cards.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.s===s)));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+s));
+ const p=document.getElementById('p-'+s);if(p)p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+};
+cards.forEach(c=>c.addEventListener('click',()=>show(c.dataset.s)));
+const chips=[...document.querySelectorAll('.chip')];let pick="";
+chips.forEach(ch=>ch.addEventListener('click',()=>{pick=ch.textContent;chips.forEach(x=>x.setAttribute('aria-pressed',String(x===ch)));document.getElementById('oth').value=""}));
+document.getElementById('oth').addEventListener('input',e=>{if(e.target.value){pick="";chips.forEach(x=>x.setAttribute('aria-pressed','false'))}});
+document.getElementById('vote').addEventListener('click',()=>{
+ const v=(document.getElementById('oth').value||pick).trim();const n=document.getElementById('vnote');
+ if(!v){n.textContent="Διάλεξε ή γράψε ένα άθλημα πρώτα.";return}
+ try{localStorage.setItem('foorboss_vote',v)}catch(e){}
+ n.textContent="Ψήφισες «"+v+"». Ευχαριστούμε! (Μένει μόνο σε αυτή τη συσκευή.)";
+});
+</script>
+</body>
+</html>
