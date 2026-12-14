@@ -7,17 +7,21 @@
 <style>
 :root{--g:#a9702e;--g2:#c98a3c;--lime:#f0cf93;--ink:#3a2410;--card:#fbf3e1;--mut:#8f7a5c;--red:#c4452d;--line:#ecdcb9;--wood:#e9c58a;--woodtxt:#3a2410;--woodacc:#8a521b}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--wood);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
-#app{width:100%;max-width:430px;min-height:100vh;background:var(--card);position:relative;padding-bottom:90px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--wood);color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;justify-content:center;overflow-x:clip;touch-action:manipulation}
+#app{width:100%;min-width:0;max-width:430px;min-height:100vh;min-height:100dvh;background:var(--card);position:relative;overflow-x:clip}
 header{background:var(--wood);color:var(--woodtxt);padding:22px 20px 26px;background-image:linear-gradient(180deg,rgba(255,245,220,.35),rgba(150,90,30,.08)),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 22px,rgba(120,70,20,.04) 22px 44px)}
 header .logo{font-weight:900;letter-spacing:.5px;font-size:15px;color:var(--woodacc)}
 header h1{font-size:27px;line-height:1.1;margin-top:10px;font-weight:900}
 header p{opacity:.8;margin-top:6px;font-size:14px}
-main{padding:18px 20px}
+main{padding:18px 20px 40px}
 label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:16px 0 6px}
-input,select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+input,select{display:block;width:100%;min-width:0;max-width:100%;min-height:50px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;line-height:1.25;background:#fff;color:var(--ink);text-overflow:ellipsis}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.25em}
 input:focus,select:focus{outline:none;border-color:var(--g2)}
-.row{display:flex;gap:10px}.row>*{flex:1}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.row>*{min-width:0}
+@media(max-width:359px){.row{grid-template-columns:minmax(0,1fr)}}
 .btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:900;font-size:17px;cursor:pointer;margin-top:22px}
 .btn:active{transform:scale(.98)}
 .btn.dark{background:var(--g);color:#fff}
@@ -39,9 +43,9 @@ h2{font-size:15px;margin:20px 0 10px;text-transform:uppercase;letter-spacing:.5p
 .pl .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.pl.empty .n{color:var(--mut);font-weight:500}
 .tag{white-space:nowrap;font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px}
 .t-paid{background:#f3dfae;color:#6a3f10}.t-pend{background:#f6d6c8;color:#8a2c14}.t-q{background:#ece0c8;color:#6a5440}
-.mini{border:0;background:#eee;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;margin-left:0;white-space:nowrap}
+.mini{border:0;background:#eee;border-radius:10px;min-height:36px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;margin-left:0;white-space:nowrap}
 .mini.go{background:var(--g);color:#fff}
-.sticky{position:fixed;bottom:0;width:100%;max-width:430px;background:var(--card);padding:12px 20px 18px;border-top:2px solid var(--line)}
+.sticky{position:sticky;bottom:0;z-index:5;background:var(--card);padding:12px 20px 18px;border-top:2px solid var(--line)}
 .sticky .btn{margin:0}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;font-weight:700;z-index:9;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
 .toast.on{opacity:1}
@@ -75,7 +79,7 @@ a.back{color:var(--woodacc);font-size:13px;font-weight:700;text-decoration:none;
 .pvb{background:#fff7d6;color:#6b4800;font-size:12px;font-weight:800;padding:8px 20px;display:flex;justify-content:space-between}.pvb a{cursor:pointer;text-decoration:underline}
 .avs{display:flex;margin:10px 0 4px}.avs .av{width:32px;height:32px;margin-right:-8px;border:2px solid #fff;font-size:13px}
 .ok{background:#f8e8c4;border:2px solid var(--g2);border-radius:14px;padding:14px;margin-bottom:14px;font-weight:700}
-.intro{min-height:100vh;background:var(--wood);color:var(--woodtxt);padding:28px 24px 150px;background-image:linear-gradient(180deg,rgba(255,245,220,.35),rgba(150,90,30,.08)),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 22px,rgba(120,70,20,.04) 22px 44px)}
+.intro{min-height:100vh;min-height:100dvh;background:var(--wood);color:var(--woodtxt);padding:28px 24px 150px;background-image:linear-gradient(180deg,rgba(255,245,220,.35),rgba(150,90,30,.08)),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 22px,rgba(120,70,20,.04) 22px 44px)}
 .intro .big{font-size:64px;margin:26px 0 8px}.intro h1{font-size:32px;line-height:1.1;font-weight:900}
 .intro p{font-size:17px;line-height:1.5;margin-top:14px;opacity:.92}.intro p b{color:var(--woodacc)}
 .stg{display:flex;gap:12px;margin-top:18px}.stg .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--woodacc);color:#fff;font-weight:900;display:grid;place-items:center}
@@ -246,7 +250,7 @@ function create(pre){
  const draw=()=>{
  $(`<header><a class="back" id="back">← αρχική</a><h1>Φτιάξε ματς ${SP[sp].art}</h1>${tags({sport:sp,mode:pm(),womenOnly:P.onlyWomen,open})}</header>
  <main>
- <label>Γήπεδο</label><select id="venue">${SV.map(v=>`<option value="${v.id}">${v.name} – ${v.area} (${fmt(v.price)}/ώρα)</option>`).join("")}</select>
+ <label>Γήπεδο</label><select id="venue">${SV.map(v=>`<option value="${v.id}">${v.name} – ${v.area}</option>`).join("")}</select>
  <div class="row"><div><label>Μέρα</label><input id="day" type="date"></div><div><label>Ώρα</label><input id="time" type="time" value="21:00"></div></div>
  <label>Πόσοι παίζετε</label>
  <select id="cap">${SP[sp].formats.map(([n,t],i)=>`<option value="${n}" ${i?"":"selected"}>${t}</option>`).join("")}</select>
