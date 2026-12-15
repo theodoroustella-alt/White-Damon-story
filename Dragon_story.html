@@ -330,12 +330,20 @@
     state = 'idle'; active = null; queue = []; idx = 0;
   }
   function pickVoice(l) {
-    var voices = synth.getVoices() || [], base = l.split('-')[0], exact = null, loose = null, k;
+    var voices = synth.getVoices() || [], base = l.split('-')[0], best = null, bestScore = -1, k, v, n, s;
     for (k = 0; k < voices.length; k++) {
-      if (voices[k].lang === l || voices[k].lang === l.replace('-', '_')) { exact = exact || voices[k]; }
-      else if (voices[k].lang && voices[k].lang.toLowerCase().indexOf(base) === 0) { loose = loose || voices[k]; }
+      v = voices[k];
+      if (!v.lang || v.lang.replace('_', '-').toLowerCase().indexOf(base) !== 0) continue;
+      n = (v.name || '').toLowerCase();
+      s = 1;
+      if (v.lang.replace('_', '-') === l) s += 1;
+      if (/natural|neural|online|enhanced|premium|siri/.test(n)) s += 20;   /* human-sounding voices */
+      if (/google|microsoft|apple|melina|athina|stefanos|nestoras|eleni/.test(n)) s += 8;
+      if (v.localService === false) s += 4;                                  /* network voices are usually smoother */
+      if (/compact|espeak|festival|mbrola/.test(n)) s -= 10;                 /* robotic engines */
+      if (s > bestScore) { best = v; bestScore = s; }
     }
-    return exact || loose || null;
+    return best;
   }
   function chunks(text) {
     var parts = text.match(/[^.!?;;…]+[.!?;;…]*["”»]*\s*/g) || [text], out = [], cur = '', k;
@@ -368,7 +376,7 @@
       mark(item.node);
       var u = new SpeechSynthesisUtterance(item.text);
       u.lang = lang; if (voice) u.voice = voice;
-      u.volume = 1; u.rate = 0.95; u.pitch = 1;
+      u.volume = 1; u.rate = (lang.indexOf('el') === 0 ? 0.9 : 0.95); u.pitch = 1;
       u.onend = next;
       u.onerror = function () { if (my === token) reset(); };
       synth.speak(u);
