@@ -25,7 +25,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--futl) 6
 h2{font-weight:900;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.02em;margin-bottom:6px}
 .sub{color:var(--mut);margin-bottom:18px}
 .picker{display:grid;gap:14px;grid-template-columns:1fr;margin-top:8px}
-@media(min-width:760px){.picker{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.picker{grid-template-columns:repeat(2,1fr)}}
 .card{position:relative;text-align:left;border:2px solid var(--ink);border-radius:20px;padding:22px 20px 20px;background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
 .card:focus-visible{outline:3px solid #2b6df0;outline-offset:3px}
@@ -56,6 +56,8 @@ input{font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:1
 .band p{font-size:clamp(20px,3.4vw,30px);font-weight:900;letter-spacing:-.01em;max-width:760px}
 .band span{color:var(--futl)}
 footer{padding:26px 0 44px;color:var(--mut);font-size:13px}
+a.card{display:block;text-decoration:none}.card .go{display:inline-block;margin-top:14px;font-weight:900;font-size:15px}
+.card[data-s=futsal]:hover{background:var(--futl)}.card[data-s=basket]:hover{background:var(--basl)}
 </style>
 </head>
 <body>
@@ -70,34 +72,12 @@ footer{padding:26px 0 44px;color:var(--mut);font-size:13px}
 
  <section id="pick" aria-labelledby="ph">
   <h2 id="ph">Τι παίζουμε;</h2>
-  <p class="sub">Διάλεξε άθλημα. Το κάθε ένα έχει δικά του γήπεδα τζιαι δικά του ματς.</p>
+  <p class="sub">Πάτα το άθλημα που θες και μπαίνεις κατευθείαν.</p>
   <div class="picker">
-   <button class="card" data-s="futsal" aria-pressed="false"><span class="tag">Έτοιμο</span><div class="em">⚽</div><h3>Φούτσαλ</h3><p>Είστε 5 στο τραπέζι; Κλείστε ματσάκι τζιαι βρείτε αντίπαλο.</p></button>
-   <button class="card" data-s="basket" aria-pressed="false"><span class="tag">Έτοιμο</span><div class="em">🏀</div><h3>Μπάσκετ</h3><p>Είσαι ψηλός; Παίξε μπάσκετ. Τσάιστα να κλωτσάς τις μαππες άδικα.</p></button>
-   <button class="card" data-s="other" aria-pressed="false"><span class="tag">Πες μας</span><div class="em">✨</div><h3>Άλλο άθλημα</h3><p>Ψήφισε ποιο να φτιάξουμε μετά.</p></button>
+   <a class="card" data-s="futsal" href="https://claude.ai/artifact/VAZgfnhCsuEEAsSYWVacXm" target="_blank" rel="noopener"><span class="tag">Έτοιμο</span><div class="em">⚽</div><h3>Φούτσαλ</h3><p>Είστε 5 στο τραπέζι; Κλείστε ματσάκι τζιαι βρείτε αντίπαλο.</p><span class="go">Άνοιξε το foorBOSS →</span></a>
+   <a class="card" data-s="basket" href="https://claude.ai/artifact/TAsZN89taHB1TCdqPze9h8" target="_blank" rel="noopener"><span class="tag">Έτοιμο</span><div class="em">🏀</div><h3>Μπάσκετ</h3><p>Είσαι ψηλός; Παίξε μπάσκετ. Τσάιστα να κλωτσάς τις μαππες άδικα.</p><span class="go">Άνοιξε το basketBOSS →</span></a>
   </div>
-
-  <div class="panel" id="p-futsal" role="region" aria-live="polite">
-   <h3>⚽ foorBOSS Φούτσαλ</h3>
-   <p>Φτιάχνεις ματς, στέλνεις το link, βρίσκετε την άλλη παρέα τζιαι πληρώνει ο καθένας το δικό του.</p>
-   <a class="btn" style="background:var(--fut)" href="https://claude.ai/artifact/VAZgfnhCsuEEAsSYWVacXm" target="_blank" rel="noopener">Άνοιξε το φούτσαλ →</a>
-   <p class="note">Πρωτότυπο με ψεύτικα δεδομένα. Το link ανοίγει μόνο αν έχεις πρόσβαση.</p>
-  </div>
-  <div class="panel" id="p-basket" role="region" aria-live="polite">
-   <h3>🏀 basketBOSS</h3>
-   <p>Ίδια λογική, για καλαθιές τζιαι βολές. Βρίσκεις παρέα, γήπεδο τζιαι ματς στο επίπεδο που θέλεις.</p>
-   <a class="btn" style="background:var(--bas)" href="https://claude.ai/artifact/TAsZN89taHB1TCdqPze9h8" target="_blank" rel="noopener">Άνοιξε το μπάσκετ →</a>
-   <p class="note">Πρωτότυπο με ψεύτικα δεδομένα. Το link ανοίγει μόνο αν έχεις πρόσβαση.</p>
-  </div>
-  <div class="panel" id="p-other" role="region" aria-live="polite">
-   <h3>✨ Τι να φτιάξουμε μετά;</h3>
-   <div class="chips" id="chips">
-    <button class="chip" aria-pressed="false">Βόλεϊ</button><button class="chip" aria-pressed="false">Beach volley</button><button class="chip" aria-pressed="false">Τένις τραπεζιού</button><button class="chip" aria-pressed="false">Χάντμπολ</button><button class="chip" aria-pressed="false">Ρακέτες; Όχι.</button>
-   </div>
-   <input id="oth" placeholder="Ή γράψε δικό σου άθλημα" aria-label="Δικό σου άθλημα">
-   <br><button class="btn" id="vote" style="background:var(--oth)">Ψήφισε</button>
-   <p class="note" id="vnote">Δείγμα: η ψήφος σου μένει μόνο σε αυτή τη συσκευή. Δεν στέλνεται πουθενά ακόμα.</p>
-  </div>
+  <p class="note">Πρωτότυπο με ψεύτικα δεδομένα. Ό,τι γράφεις μένει μόνο στη συσκευή σου.</p>
  </section>
 
  <section class="how" aria-labelledby="hh">
@@ -112,23 +92,5 @@ footer{padding:26px 0 44px;color:var(--mut);font-size:13px}
 <div class="band"><div class="wrap"><p>Φτιάχτηκε για να σηκώσει τον κόσμο από τον καναπέ. <span>Να τον φκάλει έξω που το σπίτι του, σε κανένα γήπεδο.</span></p></div></div>
 <footer><div class="wrap">foorBOSS · πρωτότυπο για feedback · Κύπρος</div></footer>
 
-<script>
-const cards=[...document.querySelectorAll('.card')];
-const show=s=>{
- cards.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.s===s)));
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+s));
- const p=document.getElementById('p-'+s);if(p)p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
-};
-cards.forEach(c=>c.addEventListener('click',()=>show(c.dataset.s)));
-const chips=[...document.querySelectorAll('.chip')];let pick="";
-chips.forEach(ch=>ch.addEventListener('click',()=>{pick=ch.textContent;chips.forEach(x=>x.setAttribute('aria-pressed',String(x===ch)));document.getElementById('oth').value=""}));
-document.getElementById('oth').addEventListener('input',e=>{if(e.target.value){pick="";chips.forEach(x=>x.setAttribute('aria-pressed','false'))}});
-document.getElementById('vote').addEventListener('click',()=>{
- const v=(document.getElementById('oth').value||pick).trim();const n=document.getElementById('vnote');
- if(!v){n.textContent="Διάλεξε ή γράψε ένα άθλημα πρώτα.";return}
- try{localStorage.setItem('foorboss_vote',v)}catch(e){}
- n.textContent="Ψήφισες «"+v+"». Ευχαριστούμε! (Μένει μόνο σε αυτή τη συσκευή.)";
-});
-</script>
 </body>
 </html>
