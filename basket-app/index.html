@@ -132,7 +132,6 @@ const bindSportBar=fn=>document.querySelectorAll("[data-sp]").forEach(b=>b.oncli
 const DAYS=["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"];
 const todayHours=v=>v.hours[new Date().getDay()];
 const FAKE=["Περτιτζιής Μιτσοστόμος","Περτίκα μουυυ","Περδικιός","Ανδρέας","Χαράλαμπος","Κυριάκος","Πάμπος","Στέλιος","Γιώργος","Νικόλας","Λάκης","Χρίστος","Μάριος"];
-const FAKE_F=["Περτίκα μουυυ","Ελένη","Μαρίνα","Χριστίνα","Ανδρούλα","Σοφία","Κλαίρη","Μαρία","Έλλη","Νάσια"];
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let P=load("foorboss_basket_me"),S=load("foorboss_basket");
@@ -150,7 +149,7 @@ const fmt=v=>"€"+v.toFixed(2).replace(".00","");
 const paidN=()=>S.players.filter(p=>p.paid).length;
 const per=()=>S.venue.price/S.cap;
 const locked=()=>paidN()===S.cap&&S.venueOk!==false;
-const tags=m=>`<div class="tags">${m.sport?`<span class="tg">${SP[m.sport].e} ${SP[m.sport].n}</span>`:""}<span class="tg ${m.mode==="level"?"l":""}">${m.mode==="level"?I("target")+" Επίπεδο τακτικών":I("smile")+" Για πλάκα"}</span>${m.womenOnly?'<span class="tg f">'+I("venus")+' Μόνο γυναίκες</span>':""}${m.open?'<span class="tg">'+I("unlock")+' Ανοιχτό ματς</span>':""}</div>`;
+const tags=m=>`<div class="tags">${m.sport?`<span class="tg">${SP[m.sport].e} ${SP[m.sport].n}</span>`:""}<span class="tg ${m.mode==="level"?"l":""}">${m.mode==="level"?I("target")+" Επίπεδο τακτικών":I("smile")+" Για πλάκα"}</span>${m.open?'<span class="tg">'+I("unlock")+' Ανοιχτό ματς</span>':""}</div>`;
 const modeTxt=m=>m==="level"?"Μόνο στο επίπεδο μου":"Για πλάκα";
 
 /* ---- εισαγωγή ---- */
@@ -203,30 +202,25 @@ function onboarding(i=0,ob={name:"",sports:[],levels:{}}){
   const sp=k.slice(4);if(!ob.levels[sp])return toast("Διάλεξε μια επιλογή");
   if(i<steps.length-1)return onboarding(i+1,ob);
   const modes={};ob.sports.forEach(x=>modes[x]=ob.levels[x]==="pro"?"level":"fun");
-  P={name:ob.name,sports:ob.sports,levels:ob.levels,modes,sport:ob.sports[0],gender:"N",onlyWomen:false};saveP();home();
+  P={name:ob.name,sports:ob.sports,levels:ob.levels,modes,sport:ob.sports[0]};saveP();home();
  };
 }
 
 /* ---- επιλογές (φύλο, τρόπος παιχνιδιού) ---- */
 function prefs(){
- const d={name:P.name,gender:P.gender,mode:pm(),onlyWomen:P.onlyWomen};
+ const d={name:P.name,mode:pm()};
  const draw=()=>{
   $(`<header><a class="back" id="bk">← αρχική</a><h1>Οι επιλογές σου</h1><p>Τα αλλάζεις όποτε θέλεις.</p></header>
   <main>
   <label>Το όνομα σου</label><input id="nm" value="${d.name}">
-  <label>Είμαι</label>
-  <div class="seg" id="gd"><button data-v="F" class="${d.gender==="F"?"on":""}">Γυναίκα</button><button data-v="M" class="${d.gender==="M"?"on":""}">Άντρας</button><button data-v="N" class="${d.gender==="N"?"on":""}">Προτιμώ να μεν πω</button></div>
   <label>Πώς θέλεις να παίζεις ${SP[cur()].art}</label>
   <div class="seg" id="md">
    <button data-v="fun" class="${d.mode==="fun"?"on":""}">${I("smile")} Για πλάκα<small>Εν με νοιάζει το επίπεδο</small></button>
    <button data-v="level" class="${d.mode==="level"?"on":""}">${I("target")} Στο επίπεδο μου<small>Θέλω παίχτες σαν εμένα</small></button></div>
-  ${d.gender==="F"?`<div class="sw ${d.onlyWomen?"on":""}" id="ow"><i></i><span>Παίζω μόνο με γυναίκες<small>Θα βλέπεις μόνο ματς με γυναίκες</small></span></div>`:""}
   <button class="btn" id="ok">Αποθήκευση</button></main>`);
   bk.onclick=home;nm.oninput=()=>d.name=nm.value;
-  document.querySelectorAll("#gd button").forEach(b=>b.onclick=()=>{d.gender=b.dataset.v;if(d.gender!=="F")d.onlyWomen=false;draw()});
   document.querySelectorAll("#md button").forEach(b=>b.onclick=()=>{d.mode=b.dataset.v;draw()});
-  const ow=document.getElementById("ow");if(ow)ow.onclick=()=>{d.onlyWomen=!d.onlyWomen;draw()};
-  ok.onclick=()=>{if(!d.name.trim())return toast("Γράψε το όνομα σου");P={...P,name:d.name.trim(),gender:d.gender,onlyWomen:d.onlyWomen,modes:{...P.modes,[cur()]:d.mode}};saveP();home()};
+  ok.onclick=()=>{if(!d.name.trim())return toast("Γράψε το όνομα σου");P={...P,name:d.name.trim(),modes:{...P.modes,[cur()]:d.mode}};saveP();home()};
  };draw();
 }
 
@@ -266,7 +260,7 @@ function home(){
  $(`<header><div class="logo">${SP[cur()].e} basketBOSS</div><h1>Πάμε ${SP[cur()].art};</h1><p>Κλείσε ματς ή μπες σε ματς που έχει ήδη θέση.</p></header>
  <main>
  ${sportBar()}
- <div class="chip"><div><b>${P.name}</b> <small style="color:var(--mut)">${lvlText(cur(),P.levels[cur()])}</small><div class="tags">${tags({mode:pm(),womenOnly:P.onlyWomen})}</div></div><a id="ed">αλλαγή</a></div>
+ <div class="chip"><div><b>${P.name}</b> <small style="color:var(--mut)">${lvlText(cur(),P.levels[cur()])}</small><div class="tags">${tags({mode:pm()})}</div></div><a id="ed">αλλαγή</a></div>
  ${S?`<div class="card"><b>Το ματς σου ${SP[S.sport||"basket"].e}</b><div class="meta"><span>${S.venue.name}</span><span>${S.dayText||(S.day?new Date(S.day+"T00:00").toLocaleDateString("el-GR",{weekday:"short",day:"numeric",month:"numeric"})+" · ":"")+S.time}</span></div><button class="btn dark" id="cur" style="margin-top:12px;padding:12px;font-size:15px">Άνοιξε το</button></div>`:""}
  <button class="btn" id="mk">${I("users")} Έχω παρέα: βρες αντίπαλους<small>Φτιάχνεις ματς τζιαι το βλέπουν άλλες παρέες</small></button>
  <button class="btn dark" id="fd">${I("search")} Θέλω να μπω σε ματς<small>Μόνος ή με φίλους, σε ματς που ψάχνει παίχτες</small></button>
@@ -290,7 +284,7 @@ function create(pre,opp){
   const sl=dayIdx<0?[]:slots(v,days[dayIdx]);if(!sl.includes(tm))tm=sl.includes("21:00")?"21:00":sl[sl.length-1]||null};
  const draw=()=>{
  const sx=document.getElementById("dc")?dc.scrollLeft:0;fix();const v=SV.find(x=>x.id===vid),sl=dayIdx<0?[]:slots(v,days[dayIdx]);
- $(`<header><a class="back" id="back">← αρχική</a><h1>Φτιάξε ματς ${SP[sp].art}</h1>${tags({sport:sp,mode:pm(),womenOnly:P.onlyWomen,open})}</header>
+ $(`<header><a class="back" id="back">← αρχική</a><h1>Φτιάξε ματς ${SP[sp].art}</h1>${tags({sport:sp,mode:pm(),open})}</header>
  <main>
  <p class="sub" style="margin:4px 0 -4px">4 βήματα, σε ένα λεπτό.</p>
  <label><span class="num">1</span>Τι ματς είναι;</label>
@@ -302,7 +296,7 @@ function create(pre,opp){
  <select id="cap">${SP[sp].formats.map(([n,t])=>`<option value="${n}" ${n===capV?"selected":""}>${t}</option>`).join("")}</select>
  <div class="price"><span>Μερίδιο ανά παίχτη</span><b id="pp">${fmt(v.price/capV)}</b></div>
  <button class="btn" id="go" ${tm?"":"disabled"}>Φτιάξε το ${SP[sp].art}</button>
- <p class="hint">Το ματς παίρνει αυτόματα τις επιλογές σου (${modeTxt(pm())}${P.onlyWomen?", μόνο γυναίκες":""}). Στέλνουμε την κράτηση στο γήπεδο τζιαι σε ενημερώνουμε σαν την επιβεβαιώσει.</p></main>`);
+ <p class="hint">Το ματς παίρνει αυτόματα τις επιλογές σου (${modeTxt(pm())}). Στέλνουμε την κράτηση στο γήπεδο τζιαι σε ενημερώνουμε σαν την επιβεβαιώσει.</p></main>`);
  dc.scrollLeft=sx;
  back.onclick=home;
  document.querySelectorAll("#om button").forEach(b=>b.onclick=()=>{open=b.dataset.o==="1";draw()});
@@ -313,26 +307,23 @@ function create(pre,opp){
  go.onclick=()=>{if(!tm)return;const d=days[dayIdx],iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   S={me:P.name,sport:sp,venue:v,day:iso,time:tm,cap:capV,
      players:[{name:P.name,paid:false}],wait:[],id:Math.random().toString(36).slice(2,7),
-     open,mode:pm(),womenOnly:P.onlyWomen,venueOk:false};
+     open,mode:pm(),venueOk:false};
   save();busy("Στέλνουμε την κράτηση στο γήπεδο…",match);};
  };draw();
 }
 
 /* ---- ανοιχτά ματς ---- */
 const OPEN=[
- {sport:"basket",host:"Example · 3 φίλοι",dayText:"Τρίτη 19:00",venue:0,cap:6,players:["Γιώργος","Νικόλας","Μάριος"],mode:"fun",womenOnly:false,note:"Ψάχνουμε 3 για να ρίξουμε λίγα καλαθάκια."},
- {sport:"basket",host:"Example · 4 κοπέλες",dayText:"Πέμπτη 18:00",venue:1,cap:8,players:["Ελένη","Μαρίνα","Χριστίνα","Σοφία"],mode:"fun",womenOnly:true,note:"Μόνο κοπέλες, χωρίς πίεση."},
- {sport:"basket",host:"Example · Ομάδα πρωταθλήματος",dayText:"Δευτέρα 21:00",venue:2,cap:10,players:["Στέλιος","Λάκης","Χρίστος","Περδικιός","Ανδρέας","Πάμπος","Κυριάκος"],mode:"level",womenOnly:false,note:"Προπόνηση με παιχνίδι, ψάχνουμε 3 με επίπεδο."}];
+ {sport:"basket",host:"Example · 3 φίλοι",dayText:"Τρίτη 19:00",venue:0,cap:6,players:["Γιώργος","Νικόλας","Μάριος"],mode:"fun",note:"Ψάχνουμε 3 για να ρίξουμε λίγα καλαθάκια."},
+ {sport:"basket",host:"Example · Ομάδα πρωταθλήματος",dayText:"Δευτέρα 21:00",venue:2,cap:10,players:["Στέλιος","Λάκης","Χρίστος","Περδικιός","Ανδρέας","Πάμπος","Κυριάκος"],mode:"level",note:"Προπόνηση με παιχνίδι, ψάχνουμε 3 με επίπεδο."}];
 function why(m){
- if(m.womenOnly&&P.gender!=="F")return "Μόνο για γυναίκες";
- if(P.onlyWomen&&!m.womenOnly)return "Εσύ επέλεξες να παίζεις μόνο με γυναίκες";
  if(m.mode!==pm())return m.mode==="level"?"Για τακτικούς παίχτες, εσύ θέλεις «για πλάκα»":"Είναι «για πλάκα», εσύ θέλεις μόνο το επίπεδο σου";
  return "";
 }
 function openList(){
  const sp=cur();const L=OPEN.filter(m=>m.sport===sp).map(m=>({m,r:why(m)})).sort((a,b)=>(a.r?1:0)-(b.r?1:0));
  const okN=L.filter(x=>!x.r).length;
- $(`<header><a class="back" id="back">← αρχική</a><h1>Ανοιχτά ματς ${SP[sp].art}</h1><p>${okN} ταιριάζουν με τις επιλογές σου</p>${tags({mode:pm(),womenOnly:P.onlyWomen})}</header>
+ $(`<header><a class="back" id="back">← αρχική</a><h1>Ανοιχτά ματς ${SP[sp].art}</h1><p>${okN} ταιριάζουν με τις επιλογές σου</p>${tags({mode:pm()})}</header>
  <main><div class="how"><span><b>1</b>Διάλεξε ματς που ταιριάζει</span><span><b>2</b>Ζήτα θέση</span><span><b>3</b>Πλήρωσε τζιαι έλα</span></div>${L.map(({m,r},i)=>{const v=VENUES[m.venue];const free=m.cap-m.players.length;
   return `<div class="card om ${r?"dis":""}"><h3>${m.host} · ${m.dayText}</h3>
    <div class="meta"><span>${v.name}, ${v.area}</span><span>${fmt(v.price/m.cap)} ο καθένας</span></div>
@@ -345,14 +336,14 @@ function openList(){
   const m=OPEN[+b.dataset.j];
   S={me:P.name,sport:m.sport,venue:VENUES[m.venue],dayText:m.dayText,time:m.dayText.split(" ")[1],cap:m.cap,
      players:[...m.players.map(n=>({name:n,paid:true})),{name:P.name,paid:false}],wait:[],id:Math.random().toString(36).slice(2,7),
-     open:true,mode:m.mode,womenOnly:m.womenOnly,host:m.host};
+     open:true,mode:m.mode,host:m.host};
   save();busy("Ζητάμε θέση…",()=>{toast("Μπήκες στο ματς των «"+m.host+"»");match()});});
 }
 
 /* ---- ο καλεσμένος: τι βλέπει όποιος πάρει το link ---- */
 const dtOf=m=>m.dayText||new Date(m.day+"T"+m.time).toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"})+" · "+m.time;
 function invite(st="land",v){
- v=v||{name:"",gender:"N",level:"",pay:"card",blocked:"",full:false};
+ v=v||{name:"",level:"",pay:"card",blocked:"",full:false};
  const m=S,sp=m.sport||"basket",host=m.me,free=m.cap-m.players.length,pp=m.venue.price/m.cap;
  const bn=`<div class="pvb"><span>${I("eye")} Έτσι το βλέπει ο καλεσμένος</span><a id="pvx">έξοδος</a></div>`;
  const wrap=(h,b)=>{$(`${bn}<header><div class="logo">${SP[sp].e} basketBOSS</div><h1>${h}</h1></header><main>${b}</main>`);pvx.onclick=match};
@@ -368,16 +359,13 @@ function invite(st="land",v){
  }
  if(st==="who"){
   wrap("Ποιος/α είσαι;",`<label>Το όνομα σου</label><input id="nm" value="${v.name}" placeholder="π.χ. Μαρία" autocomplete="off">
-   ${m.womenOnly?`<label>Είμαι</label><div class="seg" id="gd"><button data-g="F" class="${v.gender==="F"?"on":""}">Γυναίκα</button><button data-g="M" class="${v.gender==="M"?"on":""}">Άντρας</button><button data-g="N" class="${v.gender==="N"?"on":""}">Προτιμώ να μεν πω</button></div><p class="sub" style="margin-top:8px">Το ματς είναι μόνο για γυναίκες.</p>`:""}
    <label>${WORD[sp].q}</label><div class="opts">${lvlList(sp).map(l=>`<button class="opt ${v.level===l.v?"on":""}" data-l="${l.v}"><b>${l.t}</b></button>`).join("")}</div>
    <button class="btn" id="nx">Συνέχεια</button>`);
   nm.oninput=()=>v.name=nm.value;
-  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{v.gender=b.dataset.g;invite("who",v)});
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{v.level=b.dataset.l;invite("who",v)});
   nx.onclick=()=>{
    if(!v.name.trim())return toast("Γράψε το όνομα σου");if(!v.level)return toast("Διάλεξε μια επιλογή");
    v.name=v.name.trim();
-   if(m.womenOnly&&v.gender!=="F"){v.blocked="Το ματς είναι μόνο για γυναίκες.";return invite("blocked",v)}
    if(m.mode==="level"&&v.level!=="pro"){v.blocked="Η παρέα ψάχνει παίχτες στο επίπεδο τους. Το ματς είναι για τακτικούς.";return invite("blocked",v)}
    invite("pay",v)};
  }
@@ -453,18 +441,18 @@ function match(){
  ${S.wait.length?`<h2>Λίστα αναμονής</h2><div class="card" style="padding:4px 14px">${wait}</div>`:""}
  <button class="btn ghost" id="sim" style="margin-top:6px">+ Προσομοίωση: μπαίνει νέος παίχτης</button>
  <button class="btn dark" id="pv" style="margin-top:10px">${I("eye")} Δες τι βλέπει όποιος πάρει το link</button>
- <p class="hint">Πρωτότυπο: οι πληρωμές είναι ψεύτικες. Οι νέοι παίχτες της προσομοίωσης σέβονται τους κανόνες του ματς${S.womenOnly?" (εδώ μπαίνουν μόνο γυναίκες)":""}.</p>
+ <p class="hint">Πρωτότυπο: οι πληρωμές είναι ψεύτικες. Οι νέοι παίχτες της προσομοίωσης σέβονται τους κανόνες του ματς.</p>
  </main>
  ${meP&&!meP.paid?`<div class="sticky"><button class="btn dark" id="paybtn">Πλήρωσε το μερίδιο σου · ${fmt(per())}</button></div>`:""}`);
  back.onclick=home;pv.onclick=()=>invite();
  const vb=document.getElementById("vok");if(vb)vb.onclick=()=>{S.venueOk=true;save();toast("Το γήπεδο επιβεβαίωσε την κράτηση","check");match()};
- const ob=document.getElementById("oppf");if(ob)ob.onclick=()=>{const pool=S.womenOnly?FAKE_F:FAKE,taken=[...S.players.map(p=>p.name),...S.wait];const want=Math.min(S.cap-S.players.length,Math.ceil(S.cap/2));let k=0;for(const n of pool){if(k>=want)break;if(!taken.includes(n)){S.players.push({name:n,paid:false});k++}}S.oppFound=true;save();toast("Βρέθηκε αντίπαλη παρέα! Μπήκαν "+k+" παίχτες","users");match()};
+ const ob=document.getElementById("oppf");if(ob)ob.onclick=()=>{const pool=FAKE,taken=[...S.players.map(p=>p.name),...S.wait];const want=Math.min(S.cap-S.players.length,Math.ceil(S.cap/2));let k=0;for(const n of pool){if(k>=want)break;if(!taken.includes(n)){S.players.push({name:n,paid:false});k++}}S.oppFound=true;save();toast("Βρέθηκε αντίπαλη παρέα! Μπήκαν "+k+" παίχτες","users");match()};
  document.querySelectorAll("[data-fr]").forEach(r=>r.onclick=e=>{if(e.target.closest("#share2"))return;freeOpen=!freeOpen;match()});
  share.onclick=()=>{const t=`${SP[S.sport||"basket"].n} ${dt} στο ${S.venue.name}! ${fmt(per())} ο καθένας: basketboss.cy/m/${S.id}`;
   navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast("Αντιγράφτηκε το link"),()=>toast("Δεν αντιγράφτηκε")):toast("Δεν αντιγράφτηκε")};
  const s2=document.getElementById("share2");if(s2)s2.onclick=()=>share.onclick();
  sim.onclick=()=>{
-  const pool=S.womenOnly?FAKE_F:FAKE;const taken=[...S.players.map(p=>p.name),...S.wait];
+  const pool=FAKE;const taken=[...S.players.map(p=>p.name),...S.wait];
   const n=pool.find(x=>!taken.includes(x));if(!n)return toast("Τελείωσαν τα ονόματα","smile");
   if(S.players.length<S.cap){S.players.push({name:n,paid:false});toast(n+" μπήκε στο ματς")}
   else{S.wait.push(n);toast("Γεμάτο. Ο/η "+n+" πάει στην αναμονή")}
