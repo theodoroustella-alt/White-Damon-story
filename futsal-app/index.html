@@ -85,6 +85,7 @@ a.back{color:var(--lime);font-size:13px;font-weight:700;text-decoration:none;cur
 .intro .big{font-size:64px;margin:26px 0 8px}.intro h1{font-size:32px;line-height:1.1;font-weight:900}
 .intro p{font-size:17px;line-height:1.5;margin-top:14px;opacity:.92}.intro p b{color:var(--lime)}
 .stg{display:flex;gap:12px;margin-top:18px}.stg .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;display:grid;place-items:center}
+.stg .n svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .stg b{display:block;font-size:17px}.stg span{display:block;opacity:.88;font-size:15px;line-height:1.4;margin-top:2px}
 .intro .dots{display:flex;gap:6px;margin-bottom:4px}.intro .dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.intro .dots i.on{background:var(--lime)}
 .intro .sticky{background:transparent;border:0;padding-top:0}.sticky .skip{display:block;text-align:center;color:#fff;opacity:.75;margin-top:12px;font-weight:700;cursor:pointer;font-size:14px}
@@ -156,9 +157,9 @@ const SLIDES=[
  {big:I("ball"),h:"Ο φούρπος εν ο βασιλιάς.",b:`<p>Όλοι οι φίλοι σου έγιναν επαγγελματίες του πάτελ: ρακέτες, ρούχα, μια κοπη ρριαλλια… <b>για trend</b>.</p><p>Εμείς μένουμε παραδοσιακά. <b>Φούρπος τζιαι φούτσαλ.</b> Τίποτε άλλο.</p>`},
  {big:I("party"),h:"Το foorBOSS εν για φαν.",b:`<p>Φτιάχτηκε για να σηκώσει τον κόσμο από τον καναπέ τζιαι να τον <b>φκάλει έξω που το σπίτι του, σε κανένα γήπεδο</b>.</p><p>Εν χρειάζεται να ξέρεις. Εν χρειάζεται εξοπλισμό. Χρειάζεται μόνο να έρτεις.</p>`},
  {big:"",h:"Τρία στάδια. Τίποτε άλλο.",b:`
-  <div class="stg"><div class="n">1</div><div><b>Η παρέα σου</b><span>Είστε 5 στο τραπέζι τζιαι θέλετε ματσάκι την άλλη Τρίτη στις 3:05; Ανοίγεις το ματς. Μεικτή παρέα, 4 άντρες τζιαι μια κοπέλα; Εν εν πρόβλημα. Παίζετε.</span></div></div>
-  <div class="stg"><div class="n">2</div><div><b>Η άλλη παρέα</b><span>Το ματς μένει ανοιχτό μέχρι να βρεθεί αντίπαλος. Είστε 4 τζιαι σας λείπει ένας; Μπαίνει παίχτης που ψάχνει παρέα. Ή μια ολόκληρη άλλη ομάδα.</span></div></div>
-  <div class="stg"><div class="n">3</div><div><b>Κλείνετε τζιαι πληρώνετε</b><span>Ο καθένας το δικό του ή όλοι μαζί με μια πληρωμή. Σαν γεμίσει, κλειδώνει το γήπεδο.</span></div></div>`}];
+  <div class="stg"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Η παρέα σου</b><span>Είστε 5 στο τραπέζι τζιαι θέλετε ματσάκι την άλλη Τρίτη στις 3:05; Ανοίγεις το ματς. Μεικτή παρέα, 4 άντρες τζιαι μια κοπέλα; Εν εν πρόβλημα. Παίζετε.</span></div></div>
+  <div class="stg"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21v-1.5A5.5 5.5 0 0 1 8 14h4"/><circle cx="10" cy="7.5" r="4"/><circle cx="17" cy="17" r="3.3"/><path d="m22 22-2.3-2.3"/></svg></div><div><b>Η άλλη παρέα</b><span>Το ματς μένει ανοιχτό μέχρι να βρεθεί αντίπαλος. Είστε 4 τζιαι σας λείπει ένας; Μπαίνει παίχτης που ψάχνει παρέα. Ή μια ολόκληρη άλλη ομάδα.</span></div></div>
+  <div class="stg"><div class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 2v3h6V2M9 22v-3h6v3"/><path d="M5 13h3M16 13h3" style="stroke-width:1"/><path d="M10 10.5V9a2 2 0 0 1 4 0v1.5"/><rect x="9" y="10.5" width="6" height="5" rx="1"/></svg></div><div><b>Κλείνετε τζιαι πληρώνετε</b><span>Ο καθένας το δικό του ή όλοι μαζί με μια πληρωμή. Σαν γεμίσει, κλειδώνει το γήπεδο.</span></div></div>`}];
 function intro(i=0){
  const sl=SLIDES[i],last=i===SLIDES.length-1;
  $(`<div class="intro"><div class="dots">${SLIDES.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>
