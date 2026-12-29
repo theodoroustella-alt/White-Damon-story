@@ -146,6 +146,7 @@ const busy=(msg,fn,ms=2300)=>{const d=document.createElement("div");d.className=
  const sv=d.querySelector("svg");if(matchMedia("(prefers-reduced-motion:reduce)").matches&&sv.pauseAnimations){sv.pauseAnimations();sv.setCurrentTime(1.9)}
  setTimeout(()=>{d.remove();fn()},ms)};
 const ini=n=>n.trim()[0].toUpperCase();
+const fmtP=v=>"€"+v.toFixed(2).replace(".",",");
 const fmt=v=>"€"+v.toFixed(2).replace(".00","");
 const paidN=()=>S.players.filter(p=>p.paid).length;
 const per=()=>S.venue.price/S.cap;
@@ -190,8 +191,8 @@ function onboarding(i=0,ob={name:"",sports:[],levels:{}}){
  const back=i>0?`<a class="back" id="bk">← πίσω</a>`:`<div class="logo">foorBOSS</div>`;
  let body="",ttl="";
  if(k==="sports"){ttl="Τι σε ενδιαφέρει να παίξεις;";body=`<p class="sub">Διάλεξε ό,τι θες. Το κάθε άθλημα έχει δικά του γήπεδα και ματς.</p><div class="opts">${SPORTS.map(l=>`<button class="opt ${ob.sports.includes(l.v)?"on":""}" data-s="${l.v}"><b>${l.e} ${l.t}</b><small>${l.d}</small></button>`).join("")}</div><button class="btn" id="nx">Συνέχεια</button>`}
- if(k==="name"){ttl="Πώς σε λένε;";body=`<input id="nm" value="${ob.name}" placeholder="Το όνομα σου" autocomplete="off"><button class="btn" id="nx">Συνέχεια</button>`}
- if(k.startsWith("lvl:")){const sp=k.slice(4);const last=i===steps.length-1;ttl=`${SP[sp].e} ${WORD[sp].q}`;body=`<div class="opts">${lvlList(sp).map(l=>`<button class="opt ${ob.levels[sp]===l.v?"on":""}" data-v="${l.v}"><b>${l.t}</b><small>${l.d}</small></button>`).join("")}</div><button class="btn" id="nx">${last?"Ξεκίνα":"Συνέχεια"}</button>`}
+ if(k==="name"){ttl="Πώς σε λένε;";body=`<p class="sub">Έτσι σε βλέπουν οι άλλες παρέες.</p><input id="nm" value="${ob.name}" placeholder="Το όνομα σου" autocomplete="off"><button class="btn" id="nx">Συνέχεια</button>`}
+ if(k.startsWith("lvl:")){const sp=k.slice(4);const last=i===steps.length-1;ttl=`${SP[sp].e} ${WORD[sp].q}`;body=`<p class="sub">Για να σου βρίσκουμε ματς που ταιριάζουν.</p><div class="opts">${lvlList(sp).map(l=>`<button class="opt ${ob.levels[sp]===l.v?"on":""}" data-v="${l.v}"><b>${l.t}</b><small>${l.d}</small></button>`).join("")}</div><button class="btn" id="nx">${last?"Ξεκίνα":"Συνέχεια"}</button>`}
  $(`<header>${back}${bar}<h1>${ttl}</h1></header><main>${body}</main>`);
  if(i>0)bk.onclick=()=>onboarding(i-1,ob);
  if(k==="name")nm.oninput=()=>ob.name=nm.value;
@@ -258,7 +259,7 @@ function mapScreen(){
 /* ---- αρχική ---- */
 function home(){
  if(!P||!P.sports||!P.levels||P.sports.some(x=>!SP[x]))return onboarding();
- $(`<header><div class="logo">${SP[cur()].e} foorBOSS</div><h1>Πάμε ${SP[cur()].art};</h1><p>Κλείσε ματς ή μπες σε ματς που έχει ήδη θέση.</p></header>
+ $(`<header><div class="logo">${SP[cur()].e} foorBOSS</div><h1>Πάμε ${SP[cur()].art};</h1><p>Κλείσε ματς ή μπες σε ματς που έχει ελεύθερη θέση.</p></header>
  <main>
  ${sportBar()}
  <div class="chip"><div><b>${P.name}</b> <small style="color:var(--mut)">${lvlText(cur(),P.levels[cur()])}</small><div class="tags">${tags({mode:pm()})}</div></div><a id="ed">αλλαγή</a></div>
@@ -295,7 +296,7 @@ function create(pre,opp){
  <div class="chips wrap" id="tc" style="margin-top:4px">${sl.map(t=>`<button class="tchip ${t===tm?"on":""}" data-t="${t}">${t}</button>`).join("")||'<p class="meta">Το γήπεδο εν κλειστό αυτές τις μέρες.</p>'}</div>
  <label><span class="num">4</span>Πόσοι παίζετε</label>
  <select id="cap">${SP[sp].formats.map(([n,t])=>`<option value="${n}" ${n===capV?"selected":""}>${t}</option>`).join("")}</select>
- <div class="price"><span>Μερίδιο ανά παίχτη</span><b id="pp">${fmt(v.price/capV)}</b></div>
+ <div class="price"><span>Μερίδιο ανά παίχτη</span><b id="pp">${fmtP(v.price/capV)}</b></div>
  <button class="btn" id="go" ${tm?"":"disabled"}>Φτιάξε το ${SP[sp].art}</button>
  <p class="hint">Το ματς παίρνει αυτόματα τις επιλογές σου (${modeTxt(pm())}). Στέλνουμε την κράτηση στο γήπεδο τζιαι σε ενημερώνουμε σαν την επιβεβαιώσει.</p></main>`);
  dc.scrollLeft=sx;
@@ -315,9 +316,9 @@ function create(pre,opp){
 
 /* ---- ανοιχτά ματς ---- */
 const OPEN=[
- {sport:"futsal",host:"4 άντρες",dayText:"Δευτέρα 20:00",venue:0,cap:8,players:["Ανδρέας","Χαράλαμπος","Κυριάκος","Πάμπος"],mode:"fun",note:"Μας λείπει αντίπαλη παρέα. Παίζουμε για πλάκα!"},
+ {sport:"futsal",host:"4 φίλοι",dayText:"Δευτέρα 20:00",venue:0,cap:8,players:["Ανδρέας","Χαράλαμπος","Κυριάκος","Πάμπος"],mode:"fun",note:"Μας λείπει αντίπαλη παρέα. Παίζουμε για πλάκα!"},
  {sport:"futsal",host:"Τακτικοί",dayText:"Πέμπτη 21:00",venue:0,cap:10,players:["Στέλιος","Γιώργος","Νικόλας","Λάκης","Χρίστος","Μάριος","Περδικιός"],mode:"level",note:"Ψάχνουμε 3 με καλό επίπεδο."},
- {sport:"futsal",host:"Παρέα Λεμεσού",dayText:"Παρασκευή 18:30",venue:2,cap:10,players:["Περτιτζιής Μιτσοστόμος","Πάμπος","Κυριάκος","Ανδρέας","Λάκης","Στέλιος"],mode:"fun",note:"Μεικτό, όποιος θέλει να κλωτσήσει."}];
+ {sport:"futsal",host:"Παρέα Λεμεσού",dayText:"Παρασκευή 18:30",venue:3,cap:10,players:["Περτιτζιής Μιτσοστόμος","Πάμπος","Κυριάκος","Ανδρέας","Λάκης","Στέλιος"],mode:"fun",note:"Μεικτό, όποιος θέλει να κλωτσήσει."}];
 function why(m){
  if(m.mode!==pm())return m.mode==="level"?"Για τακτικούς παίχτες, εσύ θέλεις «για πλάκα»":"Είναι «για πλάκα», εσύ θέλεις μόνο το επίπεδο σου";
  return "";
@@ -328,7 +329,7 @@ function openList(){
  $(`<header><a class="back" id="back">← αρχική</a><h1>Ανοιχτά ματς ${SP[sp].art}</h1><p>${okN} ταιριάζουν με τις επιλογές σου</p>${tags({mode:pm()})}</header>
  <main><div class="how"><span><b>1</b>Διάλεξε ματς που ταιριάζει</span><span><b>2</b>Ζήτα θέση</span><span><b>3</b>Πλήρωσε τζιαι έλα</span></div>${L.map(({m,r},i)=>{const v=VENUES[m.venue];const free=m.cap-m.players.length;
   return `<div class="card om ${r?"dis":""}"><h3>${m.host} · ${m.dayText}</h3>
-   <div class="meta"><span>${v.name}, ${v.area}</span><span>${fmt(v.price/m.cap)} ο καθένας</span></div>
+   <div class="meta"><span>${v.name}, ${v.area}</span><span>${fmtP(v.price/m.cap)} ο καθένας</span></div>
    ${tags({...m,open:false})}<p class="meta" style="margin-top:10px">${m.note}</p>
    <p class="meta"><span><b>${m.players.length}/${m.cap}</b> παίχτες · ${free} ελεύθερες θέσεις</span></p>
    ${r?`<div class="why">${I("ban")} ${r}</div>`:`<button class="btn" data-j="${OPEN.indexOf(m)}">Ζήτα θέση</button>`}</div>`}).join("")}
@@ -349,7 +350,7 @@ function invite(st="land",v){
  const m=S,sp=m.sport||"futsal",host=m.me,free=m.cap-m.players.length,pp=m.venue.price/m.cap;
  const bn=`<div class="pvb"><span>${I("eye")} Έτσι το βλέπει ο καλεσμένος</span><a id="pvx">έξοδος</a></div>`;
  const wrap=(h,b)=>{$(`${bn}<header><div class="logo">${SP[sp].e} foorBOSS</div><h1>${h}</h1></header><main>${b}</main>`);pvx.onclick=match};
- const card=`<div class="card"><b>${m.venue.name}, ${m.venue.area}</b><div class="meta"><span>${dtOf(m)}</span><span>${fmt(pp)} ο καθένας</span></div>${tags(m)}
+ const card=`<div class="card"><b>${m.venue.name}, ${m.venue.area}</b><div class="meta"><span>${dtOf(m)}</span><span>${fmtP(pp)} ο καθένας</span></div>${tags(m)}
   <div class="avs">${m.players.slice(0,7).map(p=>`<div class="av">${ini(p.name)}</div>`).join("")}</div>
   <p class="meta" style="margin-top:14px"><span>${m.players.length}/${m.cap} παίχτες · ${free>0?free+" ελεύθερες θέσεις":"γεμάτο"}</span></p></div>`;
  if(st==="land"){
@@ -379,9 +380,9 @@ function invite(st="land",v){
  }
  if(st==="pay"){
   const soft=m.mode==="fun"&&v.level==="pro"?`<div class="ok" style="background:#fff7d6;border-color:#e8c85a">Το ματς είναι «για πλάκα». Εσύ ξέρεις καλά, αλλά ο ${host} σε κάλεσε, οπότε μπαίνεις.</div>`:"";
-  wrap(v.full?"Μπαίνεις στην αναμονή":"Το μερίδιο σου",`${soft}<div class="price"><span>${v.full?"Θα πληρώσεις μόνο αν ελευθερωθεί θέση":"Μερίδιο ανά παίχτη"}</span><b>${fmt(pp)}</b></div>
+  wrap(v.full?"Μπαίνεις στην αναμονή":"Το μερίδιο σου",`${soft}<div class="price"><span>${v.full?"Θα πληρώσεις μόνο αν ελευθερωθεί θέση":"Μερίδιο ανά παίχτη"}</span><b>${fmtP(pp)}</b></div>
    ${v.full?"":`<label>Πώς θέλεις να πληρώσεις</label><div class="seg" id="py"><button data-p="card" class="${v.pay==="card"?"on":""}">${I("card")} Κάρτα τώρα<small>Κρατάμε τη θέση σου</small></button><button data-p="cash" class="${v.pay==="cash"?"on":""}">${I("cash")} Μετρητά στο γήπεδο<small>Πληρώνεις όταν φτάσεις</small></button></div>`}
-   <button class="btn" id="nx">${v.full?"Μπες στην αναμονή":(v.pay==="card"?"Πλήρωσε "+fmt(pp):"Κλείσε τη θέση")}</button>
+   <button class="btn" id="nx">${v.full?"Μπες στην αναμονή":(v.pay==="card"?"Πλήρωσε "+fmtP(pp):"Κλείσε τη θέση")}</button>
    <button class="btn ghost" id="bk">Πίσω</button>`);
   document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{v.pay=b.dataset.p;invite("pay",v)});bk.onclick=()=>invite("who",v);
   nx.onclick=()=>{
@@ -390,7 +391,7 @@ function invite(st="land",v){
  }
  if(st==="done"){
   const pn=paidN();
-  wrap(v.full?"Είσαι στην αναμονή":"Είσαι μέσα! "+I("party"),`<div class="ok">${v.full?"Θα σε ειδοποιήσουμε αν ελευθερωθεί θέση.":`Η θέση σου είναι κλεισμένη. ${v.pay==="cash"?"Θα πληρώσεις "+fmt(pp)+" στο γήπεδο.":"Πλήρωσες "+fmt(pp)+"."}`}</div>
+  wrap(v.full?"Είσαι στην αναμονή":"Είσαι μέσα! "+I("party"),`<div class="ok">${v.full?"Θα σε ειδοποιήσουμε αν ελευθερωθεί θέση.":`Η θέση σου είναι κλεισμένη. ${v.pay==="cash"?"Θα πληρώσεις "+fmtP(pp)+" στο γήπεδο.":"Πλήρωσες "+fmtP(pp)+"."}`}</div>
    ${card}
    <div class="meta"><span>${pn} από ${m.cap} πλήρωσαν</span><span>${m.players.length}/${m.cap} παίχτες</span></div>
    <button class="btn" id="cal">${I("calendar")} Πρόσθεσε στο ημερολόγιο</button>
@@ -432,7 +433,7 @@ function match(){
  ${nextStep()}
  <div class="card flow">
   <div class="st ${vOk?"s-ok":"s-now"}"><i>${vOk?I("check"):"1"}</i><div><b>Κράτηση γηπέδου</b><small>${vOk?"Το γήπεδο επιβεβαίωσε την κράτηση":"Στάλθηκε στο γήπεδο. Περιμένουμε επιβεβαίωση."}</small>${vOk?"":`<button class="mini go" id="vok" style="margin-top:8px">Προσομοίωση: το γήπεδο είπε ναι</button>`}</div></div>
-  <div class="st ${pn===S.cap?"s-ok":(vOk?"s-now":"")}"><i>${pn===S.cap?I("check"):"2"}</i><div><b>Πληρωμές</b><small>${pn} από ${S.cap} πλήρωσαν · ${fmt(per())} ο καθένας</small><div class="bar"><i style="width:${pn/S.cap*100}%"></i></div></div></div>
+  <div class="st ${pn===S.cap?"s-ok":(vOk?"s-now":"")}"><i>${pn===S.cap?I("check"):"2"}</i><div><b>Πληρωμές</b><small>${pn} από ${S.cap} πλήρωσαν · ${fmtP(per())} ο καθένας</small><div class="bar"><i style="width:${pn/S.cap*100}%"></i></div></div></div>
   <div class="st ${L?"s-ok":""}"><i>${L?I("lock"):"3"}</i><div><b>Κλείδωμα</b><small>${L?"Όλα έτοιμα. Τα λέμε στο γήπεδο!":"Κλειδώνει σαν επιβεβαιώσει το γήπεδο τζιαι πληρώσουν όλοι οι "+S.cap+"."}</small></div></div>
   ${L?"":`<p class="rule">Αν δεν πληρώσουν όλοι μέχρι 24 ώρες πριν, το ματς ακυρώνεται χωρίς χρέωση.</p>`}
  </div>
@@ -445,12 +446,12 @@ function match(){
  <button class="btn dark" id="pv" style="margin-top:10px">${I("eye")} Δες τι βλέπει όποιος πάρει το link</button>
  <p class="hint">Πρωτότυπο: οι πληρωμές είναι ψεύτικες. Οι νέοι παίχτες της προσομοίωσης σέβονται τους κανόνες του ματς.</p>
  </main>
- ${meP&&!meP.paid?`<div class="sticky"><button class="btn dark" id="paybtn">Πλήρωσε το μερίδιο σου · ${fmt(per())}</button></div>`:""}`);
+ ${meP&&!meP.paid?`<div class="sticky"><button class="btn dark" id="paybtn">Πλήρωσε το μερίδιο σου · ${fmtP(per())}</button></div>`:""}`);
  back.onclick=home;pv.onclick=()=>invite();
  const vb=document.getElementById("vok");if(vb)vb.onclick=()=>{S.venueOk=true;save();toast("Το γήπεδο επιβεβαίωσε την κράτηση","check");match()};
  const ob=document.getElementById("oppf");if(ob)ob.onclick=()=>{const pool=FAKE,taken=[...S.players.map(p=>p.name),...S.wait];const want=Math.min(S.cap-S.players.length,Math.ceil(S.cap/2));let k=0;for(const n of pool){if(k>=want)break;if(!taken.includes(n)){S.players.push({name:n,paid:false});k++}}S.oppFound=true;save();toast("Βρέθηκε αντίπαλη παρέα! Μπήκαν "+k+" παίχτες","users");match()};
  document.querySelectorAll("[data-fr]").forEach(r=>r.onclick=e=>{if(e.target.closest("#share2"))return;freeOpen=!freeOpen;match()});
- share.onclick=()=>{const t=`${SP[S.sport||"futsal"].n} ${dt} στο ${S.venue.name}! ${fmt(per())} ο καθένας: foorboss.cy/m/${S.id}`;
+ share.onclick=()=>{const t=`${SP[S.sport||"futsal"].n} ${dt} στο ${S.venue.name}! ${fmtP(per())} ο καθένας: foorboss.cy/m/${S.id}`;
   navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast("Αντιγράφτηκε το link"),()=>toast("Δεν αντιγράφτηκε")):toast("Δεν αντιγράφτηκε")};
  const s2=document.getElementById("share2");if(s2)s2.onclick=()=>share.onclick();
  sim.onclick=()=>{
@@ -467,7 +468,7 @@ function match(){
   else toast(gone.name+" εν έρκεται");
   save();match();});
  const pb=document.getElementById("paybtn");
- if(pb)pb.onclick=()=>busy("Γίνεται η πληρωμή…",()=>{meP.paid=true;toast("Πλήρωσες "+fmt(per()),"check");if(locked())toast("Όλοι πλήρωσαν. Κλείδωσε το γήπεδο!","lock");save();match();});
+ if(pb)pb.onclick=()=>busy("Γίνεται η πληρωμή…",()=>{meP.paid=true;toast("Πλήρωσες "+fmtP(per()),"check");if(locked())toast("Όλοι πλήρωσαν. Κλείδωσε το γήπεδο!","lock");save();match();});
 }
 home();
 </script>
