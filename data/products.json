@@ -1,0 +1,128 @@
+{
+  "_readme": [
+    "Edit this file to add/change products. Every product has two options: 'steal' (DIY file) and 'concierge' (Steall does it).",
+    "price / serviceTier: null = not decided yet. productCost = what the partner/production costs the customer (EUR).",
+    "copyCenter: name + address of the recommended copy center, or null until confirmed.",
+    "image: path under /assets/products/ (put files in src/assets/products/). Empty = neutral placeholder.",
+    "'placeholder': true marks demo items – delete when real products exist."
+  ],
+  "products": [
+    {
+      "slug": "christmas-card-classic",
+      "category": "christmas-cards",
+      "placeholder": true,
+      "name": { "el": "Κλασική χριστουγεννιάτικη κάρτα", "en": "Classic Christmas card" },
+      "description": { "el": "Κάρτα με χώρο για προσωπικό μήνυμα.", "en": "A card with space for a personal message." },
+      "image": "",
+      "steal": {
+        "enabled": true,
+        "price": null,
+        "file": "",
+        "specs": { "el": "A6 (105×148 mm), χαρτί 300 gr ματ, εκτύπωση δύο όψεων.", "en": "A6 (105×148 mm), 300 gsm matte paper, double-sided print." },
+        "copyCenter": null
+      },
+      "concierge": {
+        "enabled": true,
+        "productCost": null,
+        "serviceTier": "small",
+        "personalisation": { "el": "Όνομα / μήνυμα", "en": "Name / message" }
+      }
+    },
+    {
+      "slug": "poster-a3",
+      "category": "posters",
+      "placeholder": true,
+      "name": { "el": "Αφίσα A3", "en": "A3 poster" },
+      "description": { "el": "Αφίσα υψηλής ανάλυσης.", "en": "High-resolution poster." },
+      "image": "",
+      "steal": {
+        "enabled": true,
+        "price": null,
+        "file": "",
+        "specs": { "el": "A3 (297×420 mm), χαρτί 170 gr ματ.", "en": "A3 (297×420 mm), 170 gsm matte paper." },
+        "copyCenter": null
+      },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Προσαρμογή κειμένου", "en": "Text customisation" } }
+    },
+    {
+      "slug": "mug-personalised",
+      "category": "mugs-tshirts",
+      "placeholder": true,
+      "name": { "el": "Εξατομικευμένη κούπα", "en": "Personalised mug" },
+      "description": { "el": "Κεραμική κούπα με το σχέδιό σου.", "en": "Ceramic mug with your design." },
+      "image": "",
+      "steal": { "enabled": false },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "small", "personalisation": { "el": "Όνομα / κείμενο", "en": "Name / text" } }
+    },
+    {
+      "slug": "tshirt-personalised",
+      "category": "mugs-tshirts",
+      "placeholder": true,
+      "name": { "el": "Εξατομικευμένο μπλουζάκι", "en": "Personalised t-shirt" },
+      "description": { "el": "Μπλουζάκι με το σχέδιό σου.", "en": "T-shirt with your design." },
+      "image": "",
+      "steal": { "enabled": false },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / χρώμα / κείμενο", "en": "Size / colour / text" } }
+    },
+    {
+      "slug": "engraved-keychain",
+      "category": "engraved-gifts",
+      "placeholder": true,
+      "name": { "el": "Χαραγμένο μπρελόκ", "en": "Engraved keychain" },
+      "description": { "el": "Χάραξη laser/UV (συνεργάτης προς επιβεβαίωση).", "en": "Laser/UV engraving (partner to be confirmed)." },
+      "image": "",
+      "steal": { "enabled": false },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "small", "personalisation": { "el": "Κείμενο χάραξης", "en": "Engraving text" } }
+    },
+    {
+      "slug": "idol-of-pomos",
+      "category": "cyprus-rare",
+      "placeholder": true,
+      "name": { "el": "Ειδώλιο του Πομού", "en": "Idol of Pomos" },
+      "description": { "el": "Αφίσα / σχέδιο εμπνευσμένο από το Ειδώλιο του Πομού.", "en": "Poster / design inspired by the Idol of Pomos." },
+      "image": "",
+      "steal": { "enabled": true, "price": null, "file": "", "specs": { "el": "Προς καθορισμό.", "en": "To be defined." }, "copyCenter": null },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / υλικό", "en": "Size / material" } }
+    },
+    {
+      "slug": "cyprus-mouflon",
+      "category": "cyprus-rare",
+      "placeholder": true,
+      "name": { "el": "Κυπριακό μουφλόν", "en": "Cyprus mouflon" },
+      "description": { "el": "Σχέδιο με το κυπριακό μουφλόν.", "en": "Design featuring the Cyprus mouflon." },
+      "image": "",
+      "steal": { "enabled": true, "price": null, "file": "", "specs": { "el": "Προς καθορισμό.", "en": "To be defined." }, "copyCenter": null },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / υλικό", "en": "Size / material" } }
+    },
+    {
+      "slug": "cyprus-cat",
+      "category": "cyprus-rare",
+      "placeholder": true,
+      "name": { "el": "Κυπριακή γάτα", "en": "Cyprus cat" },
+      "description": { "el": "Σχέδιο με την κυπριακή γάτα.", "en": "Design featuring the Cyprus cat." },
+      "image": "",
+      "steal": { "enabled": true, "price": null, "file": "", "specs": { "el": "Προς καθορισμό.", "en": "To be defined." }, "copyCenter": null },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / υλικό", "en": "Size / material" } }
+    },
+    {
+      "slug": "lefkaritika-pattern",
+      "category": "cyprus-rare",
+      "placeholder": true,
+      "name": { "el": "Λευκαρίτικο μοτίβο", "en": "Lefkaritika pattern" },
+      "description": { "el": "Μοτίβο εμπνευσμένο από τα Λευκαρίτικα.", "en": "Pattern inspired by Lefkaritika lace." },
+      "image": "",
+      "steal": { "enabled": true, "price": null, "file": "", "specs": { "el": "Προς καθορισμό.", "en": "To be defined." }, "copyCenter": null },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / υλικό", "en": "Size / material" } }
+    },
+    {
+      "slug": "karpasia-donkeys",
+      "category": "cyprus-rare",
+      "placeholder": true,
+      "name": { "el": "Γάιδαροι της Καρπασίας", "en": "Karpasia donkeys" },
+      "description": { "el": "Σχέδιο με τους γάιδαρους της Καρπασίας.", "en": "Design featuring the Karpasia donkeys." },
+      "image": "",
+      "steal": { "enabled": true, "price": null, "file": "", "specs": { "el": "Προς καθορισμό.", "en": "To be defined." }, "copyCenter": null },
+      "concierge": { "enabled": true, "productCost": null, "serviceTier": "medium", "personalisation": { "el": "Μέγεθος / υλικό", "en": "Size / material" } }
+    }
+  ]
+}

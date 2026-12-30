@@ -1,0 +1,12 @@
+{
+  "name": "steall",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Steall – Steal it. Or let Steall do it.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "engines": { "node": ">=18" }
+}

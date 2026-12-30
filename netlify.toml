@@ -1,0 +1,15 @@
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[[redirects]]
+  from = "/"
+  to = "/el/"
+  status = 302
+  conditions = {Language = ["el"]}
+
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  conditions = {Language = ["en"]}
