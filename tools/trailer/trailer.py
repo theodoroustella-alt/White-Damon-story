@@ -1,7 +1,7 @@
 import sys,subprocess,math,random,numpy as np
 from sym3 import *
 import sym3
-NAR=["Two eggs. One white. One black.","From the white egg came a black dragon.","She carried a small light, and a black dragon over her head.","Then the black dragon moved beside her. And her whole sky opened.","In the darkest cave, a small coal began to wake.","One by one, the torches lit again.","His light shows the dark in others. It never stains her.","In his rage, he became a fireball and crossed her sky. He never moved. The earth did.","The villagers did not come to care for her. They sent their light to her sky.","She had never been half. See both."]
+NAR=["Two eggs. One white. One black.","From the white egg came a black dragon.","She carried a small light, and a black dragon over her head.","Then the black dragon moved beside her. And her whole sky opened.","In the darkest cave, a small coal began to wake.","One by one, the torches lit again.","His light shows the dark in others. It never stains her.","In his rage, he became a fireball, and rose so high he could burn no one. He never moved. The earth did.","The villagers did not come to care for her. They sent their light to her sky.","She had never been half. See both."]
 TEAL=(22,52,54); BLK=(12,16,20); AMB=(246,176,62)
 NS=len(NAR); SC=6.0; TT=2.5; TE=4.0; TOT=TT+SC*NS+TE
 def tube(c,pts,r0,r1,fill,ink=5):
@@ -103,11 +103,11 @@ def gfb(c,u,t):
     circ(c.d,880,330,90,CREAM+(255,),INK+(255,),6); circ(c.d,915,310,80,BG+(255,))
     pts=[(x,900-560*math.sin(math.pi*(x-100)/880)) for x in range(100,981,40)]
     for k in range(0,len(pts)-1,2): line(c.d,[pts[k],pts[k+1]],4,(90,100,96))
-    fx,fy=540,560; c.glow([(fx,fy,360,(255,120,40),.9)],9)
+    rs=lerp(1.25,.8,ease(u/3.5)); fx,fy=540,lerp(900,500,ease(u/3.5)); c.glow([(fx,fy,360*rs,(255,120,40),.9)],9)
     for i in range(16):
-        a=i*math.pi/8+t*1.6; r1=150; r2=230+50*math.sin(t*9+i*2)
+        a=i*math.pi/8+t*1.6; r1=150*rs; r2=(230+50*math.sin(t*9+i*2))*rs
         poly(c.d,[(fx+math.cos(a-.14)*r1,fy+math.sin(a-.14)*r1),(fx+math.cos(a)*r2,fy+math.sin(a)*r2),(fx+math.cos(a+.14)*r1,fy+math.sin(a+.14)*r1)],RED+(255,),INK+(255,),4)
-    for r,col in ((160,(240,110,40)),(120,AMB),(70,(255,240,200))): circ(c.d,fx,fy,r,col+(255,),INK+(255,),6)
+    for r,col in ((160,(240,110,40)),(120,AMB),(70,(255,240,200))): circ(c.d,fx,fy,r*rs,col+(255,),INK+(255,),6)
     c.d.rectangle([0,1180*SS,W*SS,1400*SS],fill=TEAL+(255,)); line(c.d,[(0,1180),(W,1180)],6,INK)
     for k in range(7):
         x=(k*220+off*3)%1300-100
