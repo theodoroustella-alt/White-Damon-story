@@ -1,7 +1,7 @@
 import sys,subprocess,math,random,numpy as np
 from sym3 import *
 import sym3
-NAR=["Two eggs. One white. One black.","From the white egg came a black dragon.","She carried a small light, and a black dragon over her head.","Then the black dragon moved beside her. And her sky opened.","In the darkest cave, a small coal began to wake.","One by one, the torches lit again.","His light shows the dark in others. It never stains her.","The villagers did not come to care for her. They sent their light to her sky.","She had never been half. See both."]
+NAR=["Two eggs. One white. One black.","From the white egg came a black dragon.","She carried a small light, and a black dragon over her head.","Then the black dragon moved beside her. And her whole sky opened.","In the darkest cave, a small coal began to wake.","One by one, the torches lit again.","His light shows the dark in others. It never stains her.","In his rage, he became a fireball and crossed her sky. He never moved. The earth did.","The villagers did not come to care for her. They sent their light to her sky.","She had never been half. See both."]
 TEAL=(22,52,54); BLK=(12,16,20); AMB=(246,176,62)
 NS=len(NAR); SC=6.0; TT=2.5; TE=4.0; TOT=TT+SC*NS+TE
 def tube(c,pts,r0,r1,fill,ink=5):
@@ -80,9 +80,11 @@ def g3(c,u,t):
 def g4(c,u,t):
     backdrop(c,'night',t); backdrop(c,'floor',t)
     k=ease((u-.4)/2.2); o=ease((u-1.4)/1.8)
-    c.glow([(540,420,330,WHT,.5*o)])
-    for i in range(11):
-        a=math.radians(195+i*15); line(c.d,[(540+math.cos(a)*140,520+math.sin(a)*140),(540+math.cos(a)*(230+160*o),520+math.sin(a)*(230+160*o))],5,CREAM+(int(200*o),))
+    for i in range(260):
+        r=random.Random(i+300); a=clamp((u-.6-r.uniform(0,1.6))/.4); circ(c.d,r.uniform(0,W),r.uniform(60,1150),r.uniform(2,5),CREAM+(int(255*a),))
+    for j in range(5):
+        pts=[(x,430+90*math.sin(x/170+j)+j*40) for x in range(-20,1100,40)]
+        for (x,y) in pts: ell(c.d,x,y,80,26,[(70,200,170),(90,150,230),(150,110,230),(230,120,170),(70,200,170)][j]+(int(34*o),))
     dragon(c,lerp(540,170,k),lerp(520,1040,k),lerp(1.3,1.0,k),(44,58,82),AMB,-1,t,k,hi=(74,92,120))
     if o>0: dragon(c,930,1040,1.0*o+.01,CREAM,INK,1,t+1,o,hi=(255,250,235))
     hazel(c.d,540,1200,3.6,(10,12,16),CREAM,4); lantern_hand(c,645,1040,t,1.5,.3)
@@ -94,6 +96,24 @@ def g7(c,u,t):
     backdrop(c,'night',t); backdrop(c,'floor',t); s_tl(c,u,t)
 def g8(c,u,t):
     s_lan(c,u,t)
+def gfb(c,u,t):
+    off=-u*110
+    for i in range(140):
+        r=random.Random(i); x=(r.uniform(0,W)+off*r.uniform(.3,1))%W; circ(c.d,x,r.uniform(60,1100),r.uniform(1.5,4),CREAM+(200,))
+    circ(c.d,880,330,90,CREAM+(255,),INK+(255,),6); circ(c.d,915,310,80,BG+(255,))
+    pts=[(x,900-560*math.sin(math.pi*(x-100)/880)) for x in range(100,981,40)]
+    for k in range(0,len(pts)-1,2): line(c.d,[pts[k],pts[k+1]],4,(90,100,96))
+    fx,fy=540,560; c.glow([(fx,fy,360,(255,120,40),.9)],9)
+    for i in range(16):
+        a=i*math.pi/8+t*1.6; r1=150; r2=230+50*math.sin(t*9+i*2)
+        poly(c.d,[(fx+math.cos(a-.14)*r1,fy+math.sin(a-.14)*r1),(fx+math.cos(a)*r2,fy+math.sin(a)*r2),(fx+math.cos(a+.14)*r1,fy+math.sin(a+.14)*r1)],RED+(255,),INK+(255,),4)
+    for r,col in ((160,(240,110,40)),(120,AMB),(70,(255,240,200))): circ(c.d,fx,fy,r,col+(255,),INK+(255,),6)
+    c.d.rectangle([0,1180*SS,W*SS,1400*SS],fill=TEAL+(255,)); line(c.d,[(0,1180),(W,1180)],6,INK)
+    for k in range(7):
+        x=(k*220+off*3)%1300-100
+        poly(c.d,[(x,1180),(x,1100),(x+50,1060),(x+100,1100),(x+100,1180)],(24,30,34,255),INK+(255,),5)
+    for k in range(4):
+        x=(k*330+70+off*3)%1300-100; poly(c.d,[(x-16,1180),(x-11,1100),(x+11,1100),(x+16,1180)],(20,24,28,255),INK+(255,),4); circ(c.d,x,1082,14,(20,24,28,255),INK+(255,),4)
 def g9(c,u,t):
     backdrop(c,'night',t); backdrop(c,'floor',t)
     k=ease(u/1.5)
@@ -103,7 +123,7 @@ def g9(c,u,t):
         if a>0 and y>150: poly(c.d,[(x-11,y-18),(x+11,y-18),(x+15,y+20),(x-15,y+20)],AMB+(255,),INK+(255,),4)
     hazel(c.d,540,1200,3.6,(10,12,16),CREAM,4)
     c.glow([(540,1000,200,AMB,.25*k)])
-G=[g1,g2,g3,g4,g5,g6,g7,g8,g9]
+G=[g1,g2,g3,g4,g5,g6,g7,gfb,g8,g9]
 SFX={0:('CRACK!',760,1300,2.6),5:('FWOOM!',840,360,1.4)}
 def overlay(i,u,tcap=True):
     L=Image.new('RGBA',(W*SS,H*SS),(0,0,0,0)); d=ImageDraw.Draw(L)
